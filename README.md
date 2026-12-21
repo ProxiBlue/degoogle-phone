@@ -1,0 +1,84 @@
+# De-Google My Phone
+
+A Codex skill for reducing Google and Samsung dependencies on a stock Android phone. Start with a read-only audit, choose what needs to keep working, then migrate data and make reversible changes in small batches.
+
+> **DeGoogle my phone. Keep Android Auto, banking and my car key working. Show me the plan before making changes.**
+
+The project grew out of a Galaxy S26 Ultra migration in Australia. That phone ended up with **no Google account**, **76 disabled packages** and **two more absent** from the owner profile. It still runs stock firmware. The experience also exposed a serious dependency when a digital car key disappeared. That is why the skill asks about recovery options before account removal.
+
+[Download the installable skill](https://github.com/ProxiBlue/degoogle-phone/releases/latest/download/degoogle-phone.zip) · [Read the workflow](SKILL.md) · [See the Samsung package catalogue](references/samsung.csv)
+
+## Get started
+
+1. Download the release ZIP above and inspect the files. Extract the enclosed `degoogle-phone` folder into `~/.codex/skills/` or your configured Codex skills directory. Check that the path ends in `skills/degoogle-phone/SKILL.md`.
+2. Start a new Codex session in a private local workspace. Use **“DeGoogle my phone”** or explicitly invoke **`$degoogle-phone`**.
+3. For direct device checks, install [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) and Python 3.9 or newer. Connect your own phone by USB, enable USB debugging and authorise only your trusted computer. You can also ask for a guided Settings walkthrough without ADB.
+4. Tell Codex what you use every day. Check the selected device, protected apps, backups and proposed changes before approving a batch. Turn USB debugging off when maintenance is complete.
+
+Prefer Git? Clone directly into your skills directory on macOS or Linux.
+
+```sh
+git clone https://github.com/ProxiBlue/degoogle-phone.git "${CODEX_HOME:-$HOME/.codex}/skills/degoogle-phone"
+```
+
+### Try these prompts
+
+- **Audit only** — “What would stop working if I removed my Google account? Don’t change anything.”
+- **Migrate first** — “Move my contacts and calendars to my existing Nextcloud. Check for duplicates, recurring events and missing data before switching sync.”
+- **Reduce tracking** — “Keep Chrome, Maps and YouTube. Review advertising, diagnostic sharing, AI and background permissions.”
+- **Resume** — “Compare the phone with our previous audit after the system update. Show what changed before applying anything.”
+- **Recover** — “Something broke after the last batch. Find the smallest change to reverse and check the result.”
+
+## What happened on the Galaxy S26 Ultra
+
+The original hands-on project informed this skill. These figures come from that phone and its migration records. The packaged helper was developed afterwards and tested with simulated devices. Results vary by region, Android version, carrier and installed apps.
+
+| Area | Outcome on the reference phone |
+|---|---|
+| System | Stock Samsung firmware, no root or bootloader unlock. The Google account was removed from the phone. The Samsung account remained. |
+| Cleanup | Six batches tracked 78 distinct packages. The final audit found 76 disabled, two absent and none re-enabled. The cause of the two absences was unknown. |
+| Contacts | 98 named contacts migrated to a self-hosted Nextcloud address book. One empty record was excluded. A temporary contact verified two-way sync through DAVx⁵. |
+| Calendar | 96 personal event records plus 56 Australian holidays. A server readback verified 152 records, including 16 recurring series and seven exceptions. Fossify Calendar displays them. Holidays are a static snapshot. |
+| Messages | SMS, MMS and linked attachments were backed up locally. Google Messages stayed active for RCS. Automatic link previews and reply suggestions were switched off. |
+| Apps | F-Droid and anonymous Aurora Store update checks worked. Zoho Mail and 1Password were retained. Chrome, YouTube, Maps and Android Auto stayed installed. |
+| Privacy | No active advertising ID was displayed. Diagnostic sharing, Android personalisation, Circle to Search, Discover and the assistant shortcut were disabled. Galaxy AI was restricted to on-device processing. |
+| Loyalty | Catima was installed for offline barcodes. It does not reproduce a wallet's NFC loyalty tap. Checkout acceptance was not tested. |
+| Still pending | Full Immich and Drive coverage, independent restore tests, browser search selection and DNS filtering. Driving and banking were not retested after the final cleanup. |
+
+Google Play services, Services Framework and other compatibility components remained. A phone without a Google account can still communicate with Google. We did not measure a reduction in network traffic.
+
+### The lesson that changed the workflow
+
+A wallet-based NFC car key initially worked and later disappeared. Its reactivation flow asked for a Google account. The owner subsequently confirmed that a separate manufacturer Bluetooth key could unlock and start the vehicle. The cause of the original loss was never established.
+
+**Before changing accounts or wallet dependencies, verify an independent way to get into and start the car.** The same principle applies to a house key, a passkey, an authenticator or a work login. If recovery is uncertain, leave that dependency alone and continue with unrelated steps. See the [continuity and migration guide](references/migrations.md).
+
+## What is automated?
+
+| Part | How it works |
+|---|---|
+| Discovery | The Python helper checks one USB device, the active owner profile, build, package states, selected roles and settings. It keeps a private baseline and a journal. |
+| Planning | Codex compares the phone with your priorities and the [78-entry Samsung example](references/samsung.csv). The example is for review only. |
+| Package changes | The helper accepts one explicitly approved package at a time from a narrow list of ten candidates. It checks the current state and records the previous override for rollback. |
+| Migration | Codex guides exports, imports, supported sync tools and checks. A local helper compares structural counts in vCard and iCalendar files. Counts alone cannot verify a migration. |
+| Recovery | Interrupted changes need reconciliation. Restore applies only to verified disables recorded by this helper. It cannot recover a deleted account, credential or wallet key. |
+| Reporting | The helper produces a printable HTML summary of tracked package actions. Ask Codex to include manual changes, untested features and remaining risks in a shareable report. |
+
+## Safety and scope
+
+- **Do not run a bulk removal list.** Apps such as Samsung Pass, Samsung Push, Google Play services and authentication tools can have dependencies that are invisible in a package inventory.
+- Keep private exports and device state outside Git. The inventory can reveal installed apps. Never post raw account dumps, backup files, phone identifiers, addresses, tokens or recovery codes in an issue.
+- If you rely on RCS, check [Google’s group chat guidance](https://support.google.com/messages/answer/7189714) before switching. Preserve original messages until history and delivery are verified.
+- Automated operations target a personal Android owner profile at user 0. Use guided review for unsupported devices. No custom ROM, root, factory reset or bulk uninstall is part of this workflow.
+
+See [operating instructions and rollback](references/operations.md) and [app and privacy guidance](references/privacy.md).
+
+## Test without a phone
+
+The tests use simulated Android responses and synthetic exports. They need only Python's standard library.
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+To report a compatibility issue, include the Android version, phone model, affected feature and a redacted description of the behaviour. Leave out personal data and device serials.

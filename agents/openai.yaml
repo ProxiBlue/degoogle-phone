@@ -1,0 +1,4 @@
+interface:
+  display_name: "De-Google My Phone"
+  short_description: "Audit Android, migrate data and reduce Google dependencies"
+  default_prompt: "Use $degoogle-phone to degoogle my phone, starting with a read-only audit."
