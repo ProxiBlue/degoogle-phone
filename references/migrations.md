@@ -39,3 +39,7 @@ For an initial local check run `python3 /path/to/skill/scripts/check_export.py S
 ## Account endpoint
 
 Keep, limit sync, use a separate account, or remove, according to the owner. Google Play downloads normally require an Android Google account. Removing the account from the handset differs from deleting it online. Review purchases, subscriptions, Find Hub, backups, device protection, sign-in dependencies, car keys and local synced records. Ask explicitly at cutover. Use the normal Settings flow, stop at any new security consequence, and let the owner handle credentials. Confirm only account types and counts, then repeat all relevant tests. Do not remove Samsung accounts automatically.
+
+## WhatsApp
+
+Follow the [WhatsApp to Nextcloud guide](whatsapp.md) for encrypted local snapshots, verification and optional readable chat exports.

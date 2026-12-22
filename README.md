@@ -82,3 +82,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 To report a compatibility issue, include the Android version, phone model, affected feature and a redacted description of the behaviour. Leave out personal data and device serials.
+
+## WhatsApp and Nextcloud
+
+The [WhatsApp guide](references/whatsapp.md) covers encrypted USB snapshots, verification and a separate offline reader for exported chats. Native WhatsApp recovery remains unverified.
