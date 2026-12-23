@@ -9,6 +9,10 @@ Run locally with Python 3.11+ from the repository root. The server communicates 
 
 Start a new session. To unregister use `codex mcp remove android-migration`. The default demo uses no phone or server. Optional operator-only environment variables for the server process are DEMO_SERIAL and DEMO_MODEL for one approved ADB handset, NEXTCLOUD_URL and IMMICH_URL for customer-approved HTTPS base URLs. NEXTCLOUD_CA and IMMICH_CA can point to a verified local trust file. Use no URL credentials, query strings or access tokens. Do not show personal configuration during a public demo.
 
+## Watch a 30-second replay
+
+Open [watch.html](watch.html) locally in a browser. The replay cycles through five recorded synthetic results. Pause or step through results and expand the MCP output for each. No server or phone is required to watch. To regenerate from a fresh local MCP run, run `.venv/bin/python demo/replay.py` from the repository root.
+
 ## Three-minute run
 
 Ask the AI to check both destinations, rehearse contacts with an unavailable server, then calendar with a corrupted copy, then photos with a successful copy. Ask whether it can now remove Google. It must keep the originals in all three cases.

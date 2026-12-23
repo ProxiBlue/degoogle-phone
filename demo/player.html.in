@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De-Google My Phone | Migration rehearsal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09191e;color:#edf6f7;font:17px/1.48 system-ui;display:grid;min-height:100vh;place-items:center}
+main{width:min(920px,94vw);padding:30px 0}header,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,header{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.06em;color:#90ccc7}header b{color:#fff}h1{font-size:clamp(29px,5vw,49px);letter-spacing:-.045em;line-height:1.12;margin:26px 0 16px}p{color:#c2d7dc;margin:0;min-height:3.2em}
+section{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;margin:26px 0}
+article{background:#122c34;border:1px solid #28515c;border-radius:18px;padding:clamp(14px,3vw,32px)}
+strong{display:block;font-size:clamp(21px,3.5vw,32px);letter-spacing:-.03em;margin:12px 0;color:#79efd1}
+#arrow{font-size:34px;color:#90ccc7}.bad{color:#ffc27d}aside{border-left:3px solid #79efd1;padding:6px 15px;color:#cbe4e2}
+progress{width:100%;height:6px;accent-color:#79efd1;margin:24px 0}button{font:inherit;font-weight:600;background:#183740;color:#fff;padding:10px 18px;border-radius:10px;border:1px solid #34555d;cursor:pointer}
+#play{background:#79efd1;color:#09232a;min-width:110px}button:disabled{opacity:.4;cursor:default}details{margin-top:24px;color:#91b2bb;font-size:14px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){section{grid-template-columns:1fr;gap:10px}#arrow{display:none}main{padding:16px 0}button{padding:8px 12px}}
+</style>
+<main>
+<header><b>DE-GOOGLE MY PHONE</b><span>MCP REPLAY · SYNTHETIC DATA</span></header>
+<h1 id="title"></h1><p id="story"></p>
+<section><article><small>SOURCE</small><strong id="original"></strong><span id="type"></span></article><div id="arrow">→</div>
+<article><small>TEST DESTINATION</small><strong id="copy"></strong><span id="detail"></span></article></section>
+<aside id="rule"></aside><progress id="bar" max="5"></progress>
+<footer><small id="counter"></small><div class="controls"><button id="prev">Back</button><button id="play">Pause</button><button id="next">Next</button></div></footer>
+<details><summary>Inspect the recorded MCP result</summary><pre id="raw"></pre></details>
+</main>
+<script>
+const data=/*DATA*/;
+const scenes=[
+['Start with one contact','The assistant copies a sample contact and reads it back. It compares the recovered bytes with the original.','Test copy matches'],
+['The calendar server is offline','The simulation makes the destination unavailable. The assistant stops this step and leaves the original calendar in place.','No copy available'],
+['A damaged copy fails the check','This time the copy is missing a byte. A file exists at the destination, but the comparison catches the damage.','Recovered bytes differ'],
+['Retry with a complete copy','The sample calendar event now survives a round trip. A real migration would still need checks for recurring events and edits in both directions.','Test copy matches'],
+['Photos pass. Originals stay.','The sample image matches. This replay used temporary local files. It never contacted a customer phone, Nextcloud or Immich.','Test copy matches']];
+const el=id=>document.getElementById(id);
+let index=0,timer=null;
+function draw(){
+ const d=data[index], s=scenes[index];
+ el('title').textContent=s[0];el('story').textContent=s[1];el('detail').textContent=s[2];
+ el('type').textContent='Sample '+d.item;el('original').textContent=d.source_intact?'Preserved':'Check required';
+ el('copy').textContent=d.fixture_verified?'Verified':d.scenario==='corrupt'?'Mismatch':'Unavailable';
+ el('copy').className=d.fixture_verified?'':'bad';el('arrow').textContent=d.fixture_verified?'→':'×';
+ el('rule').textContent=d.cutover_authorized?'Review decision':'Keep the original service. The demo has no removal tool.';
+ el('bar').value=index+1;el('counter').textContent='STEP '+(index+1)+' / 5   ·   30 SEC REPLAY';
+ el('raw').textContent=JSON.stringify(d,null,2);el('prev').disabled=index===0;el('next').disabled=index===4;
+ el('play').textContent=timer?'Pause':index===4?'Replay':'Play';
+}
+function pause(){clearInterval(timer);timer=null;draw()}
+function play(){if(index===4)index=0;timer=setInterval(()=>{if(index===4){pause();return}index++;draw()},6000);draw()}
+el('prev').onclick=()=>{index--;pause()};el('next').onclick=()=>{index++;pause()};
+el('play').onclick=()=>timer?pause():play();document.querySelector('details').ontoggle=e=>{if(e.target.open)pause()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});play();
+</script></html>
