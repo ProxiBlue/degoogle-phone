@@ -1,6 +1,10 @@
 # De-Google My Phone
 
-A Codex skill for reducing Google and Samsung dependencies on a stock Android phone. Start with a read-only audit, choose what needs to keep working, then migrate data and make reversible changes in small batches.
+A set of Codex skills for reducing Google and Samsung dependencies on a stock Android phone. Start with a read-only audit, choose what needs to keep working, then migrate data and make reversible changes in small batches.
+
+**[Watch the 30-second demo](https://proxiblue.github.io/degoogle-phone/)** · [Download version 1.1.0](https://github.com/ProxiBlue/degoogle-phone/releases/tag/v1.1.0)
+
+The demo replays synthetic MCP tests. It shows how the assistant handles a missing destination and a damaged copy. No phone or login is needed to watch. The MCP server cannot remove services or perform a live migration. The separate skills guide real work with owner approval.
 
 > **DeGoogle my phone. Keep Android Auto, banking and my car key working. Show me the plan before making changes.**
 
@@ -12,7 +16,9 @@ The project grew out of a Galaxy S26 Ultra migration in Australia. At the initia
 
 [youtube](references/apps/youtube.md) · [whatsapp](references/apps/whatsapp.md) · [nextcloud](references/apps/nextcloud.md) · [immich](references/apps/immich.md) · [messages](references/apps/messages.md) · [byd](references/apps/byd.md) · [wallet](references/apps/wallet.md)
 
-Build standalone ZIPs with `python3 scripts/pack_skills.py`. Extract only your chosen folder from `dist/` into your skills directory. Start a new session and invoke e.g. `$degoogle-youtube`. The main skill includes all guides. [Run the local MCP rehearsal](demo/README.md).
+Download one ZIP from the [release assets](https://github.com/ProxiBlue/degoogle-phone/releases/latest) and extract it into your Codex skills directory. Choose the main package for the full workflow or one app package for a narrower review. The individual packages work independently.
+
+For developers, build standalone ZIPs with `python3 scripts/pack_skills.py`. The archives appear in `dist/`. Start a new session and invoke e.g. `$degoogle-youtube`. The main skill includes all guides. [Run the local MCP rehearsal](demo/README.md).
 
 ## Get started
 
@@ -21,7 +27,7 @@ Build standalone ZIPs with `python3 scripts/pack_skills.py`. Extract only your c
 3. For direct device checks, install [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) and Python 3.9 or newer. Connect your own phone by USB, enable USB debugging and authorise only your trusted computer. You can also ask for a guided Settings walkthrough without ADB.
 4. Tell Codex what you use every day. Check the selected device, protected apps, backups and proposed changes before approving a batch. Turn USB debugging off when maintenance is complete.
 
-Prefer Git? Clone directly into your skills directory on macOS or Linux.
+Prefer Git? Clone directly into your skills directory on macOS or Linux. The MCP rehearsal is optional and has its own setup.
 
 ```sh
 git clone https://github.com/ProxiBlue/degoogle-phone.git "${CODEX_HOME:-$HOME/.codex}/skills/degoogle-phone"

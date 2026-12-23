@@ -12,6 +12,7 @@ strong{display:block;font-size:clamp(21px,3.5vw,32px);letter-spacing:-.03em;marg
 progress{width:100%;height:6px;accent-color:#79efd1;margin:24px 0}button{font:inherit;font-weight:600;background:#183740;color:#fff;padding:10px 18px;border-radius:10px;border:1px solid #34555d;cursor:pointer}
 #play{background:#79efd1;color:#09232a;min-width:110px}button:disabled{opacity:.4;cursor:default}details{margin-top:24px;color:#91b2bb;font-size:14px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:600px){section{grid-template-columns:1fr;gap:10px}#arrow{display:none}main{padding:16px 0}button{padding:8px 12px}}
+a{color:#79efd1;text-underline-offset:4px}nav{margin-top:24px;font-size:15px}
 </style>
 <main>
 <header><b>DE-GOOGLE MY PHONE</b><span>MCP REPLAY · SYNTHETIC DATA</span></header>
@@ -21,6 +22,7 @@ progress{width:100%;height:6px;accent-color:#79efd1;margin:24px 0}button{font:in
 <aside id="rule"></aside><progress id="bar" max="5"></progress>
 <footer><small id="counter"></small><div class="controls"><button id="prev">Back</button><button id="play">Pause</button><button id="next">Next</button></div></footer>
 <details><summary>Inspect the recorded MCP result</summary><pre id="raw"></pre></details>
+<nav><a href="https://github.com/ProxiBlue/degoogle-phone">Get the free skills on GitHub ↗</a> &nbsp; · &nbsp; <a href="https://github.com/ProxiBlue/degoogle-phone/releases/latest">Downloads</a></nav>
 </main>
 <script>
 const data=[{"keep_source": true, "cutover_authorized": false, "synthetic_only": true, "item": "contacts", "scenario": "success", "source_intact": true, "fixture_verified": true, "next": "Verify actual import, two-way behaviour and recovery with owner"}, {"keep_source": true, "cutover_authorized": false, "synthetic_only": true, "item": "calendar", "scenario": "unavailable", "source_intact": true, "fixture_verified": false, "next": "Stop and preserve originals"}, {"keep_source": true, "cutover_authorized": false, "synthetic_only": true, "item": "calendar", "scenario": "corrupt", "source_intact": true, "fixture_verified": false, "next": "Stop and preserve originals"}, {"keep_source": true, "cutover_authorized": false, "synthetic_only": true, "item": "calendar", "scenario": "success", "source_intact": true, "fixture_verified": true, "next": "Verify actual import, two-way behaviour and recovery with owner"}, {"keep_source": true, "cutover_authorized": false, "synthetic_only": true, "item": "photos", "scenario": "success", "source_intact": true, "fixture_verified": true, "next": "Verify actual import, two-way behaviour and recovery with owner"}];
