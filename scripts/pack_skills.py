@@ -1,0 +1,41 @@
+"""Package a fixed allowlist so private state cannot enter skill archives."""
+import json
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+
+ROOT = Path(__file__).resolve().parents[1]
+APPS = "youtube whatsapp nextcloud immich messages byd wallet".split()
+EXTRA = {
+    "nextcloud": ["scripts/check_export.py"],
+    "whatsapp": ["references/whatsapp.md", "scripts/whatsapp_snapshot.py", "scripts/whatsapp_reader.py"],
+}
+
+
+def build(output):
+    output.mkdir(exist_ok=True, parents=True)
+    def read(path):
+        return (ROOT/path).read_text(encoding="utf-8")
+    def package(name, files, generated):
+        with ZipFile(output/(name+".zip"), "w", ZIP_DEFLATED) as z:
+            for path in files:
+                z.writestr(name+"/"+path, (ROOT/path).read_bytes())
+            for path, body in generated.items():
+                z.writestr(name+"/"+path, body)
+    common = ['SKILL.md', 'agents/openai.yaml', 'references/migrations.md', 'references/operations.md',
+              'references/privacy.md', 'references/samsung.csv', 'scripts/phone.py']
+    common += [f'references/apps/{name}.md' for name in APPS+['scope']]
+    package('degoogle-phone',common+sum(EXTRA.values(),[]),{})
+    for app in APPS:
+        name = 'degoogle-'+app
+        content = read('references/apps/'+app+'.md').replace('](../whatsapp.md)','](references/whatsapp.md)')
+        title, desc, _ = content.split('\n\n',2)
+        title = title[2:]
+        skill = f'---\nname: {name}\ndescription: {json.dumps(desc)}\n---\n\n'+content+'\n'+read('references/apps/scope.md')
+        fields = dict(display_name=title, short_description="Review "+title+" on Android",
+                      default_prompt=f"Use ${name} for a read-only review of {title}. Preserve existing services.")
+        yaml = 'interface:\n'+''.join(f'  {k}: {json.dumps(v)}\n' for k,v in fields.items())
+        package(name,EXTRA.get(app,[]),{'SKILL.md':skill,'agents/openai.yaml':yaml})
+
+
+if __name__ == "__main__":
+    build(ROOT/'dist')

@@ -4,9 +4,15 @@ A Codex skill for reducing Google and Samsung dependencies on a stock Android ph
 
 > **DeGoogle my phone. Keep Android Auto, banking and my car key working. Show me the plan before making changes.**
 
-The project grew out of a Galaxy S26 Ultra migration in Australia. That phone ended up with **no Google account**, **76 disabled packages** and **two more absent** from the owner profile. It still runs stock firmware. The experience also exposed a serious dependency when a digital car key disappeared. That is why the skill asks about recovery options before account removal.
+The project grew out of a Galaxy S26 Ultra migration in Australia. At the initial checkpoint that phone had **no Google account**, **76 disabled packages** and **two more absent** from the owner profile. It still runs stock firmware. The experience also exposed a serious dependency when a digital car key disappeared. That is why the skill asks about recovery options before account removal.
 
 [Download the installable skill](https://github.com/ProxiBlue/degoogle-phone/releases/latest/download/degoogle-phone.zip) · [Read the workflow](SKILL.md) · [See the Samsung package catalogue](references/samsung.csv)
+
+## Choose one app
+
+[youtube](references/apps/youtube.md) · [whatsapp](references/apps/whatsapp.md) · [nextcloud](references/apps/nextcloud.md) · [immich](references/apps/immich.md) · [messages](references/apps/messages.md) · [byd](references/apps/byd.md) · [wallet](references/apps/wallet.md)
+
+Build standalone ZIPs with `python3 scripts/pack_skills.py`. Extract only your chosen folder from `dist/` into your skills directory. Start a new session and invoke e.g. `$degoogle-youtube`. The main skill includes all guides. [Run the local MCP rehearsal](demo/README.md).
 
 ## Get started
 
@@ -35,8 +41,8 @@ The original hands-on project informed this skill. These figures come from that 
 
 | Area | Outcome on the reference phone |
 |---|---|
-| System | Stock Samsung firmware, no root or bootloader unlock. The Google account was removed from the phone. The Samsung account remained. |
-| Cleanup | Six batches tracked 78 distinct packages. The final audit found 76 disabled, two absent and none re-enabled. The cause of the two absences was unknown. |
+| System | Stock Samsung firmware, no root or bootloader unlock. The Google account was initially removed. A later YouTube sign-in added an Android account again. The Samsung account remained. |
+| Cleanup | Six batches tracked 78 distinct packages. The cleanup audit found 76 disabled, two absent and none re-enabled. The cause of the two absences was unknown. |
 | Contacts | 98 named contacts migrated to a self-hosted Nextcloud address book. One empty record was excluded. A temporary contact verified two-way sync through DAVx⁵. |
 | Calendar | 96 personal event records plus 56 Australian holidays. A server readback verified 152 records, including 16 recurring series and seven exceptions. Fossify Calendar displays them. Holidays are a static snapshot. |
 | Messages | SMS, MMS and linked attachments were backed up locally. Google Messages stayed active for RCS. Automatic link previews and reply suggestions were switched off. |
@@ -44,6 +50,8 @@ The original hands-on project informed this skill. These figures come from that 
 | Privacy | No active advertising ID was displayed. Diagnostic sharing, Android personalisation, Circle to Search, Discover and the assistant shortcut were disabled. Galaxy AI was restricted to on-device processing. |
 | Loyalty | Catima was installed for offline barcodes. It does not reproduce a wallet's NFC loyalty tap. Checkout acceptance was not tested. |
 | Still pending | Full Immich and Drive coverage, independent restore tests, browser search selection and DNS filtering. Driving and banking were not retested after the final cleanup. |
+
+After the later YouTube login the phone recorded successful Google Contacts, Chrome, Games and location reporting sync events. The records do not identify the data transferred. Calendar and backup status need separate checks. A local WhatsApp snapshot to Nextcloud passed file verification. No native restore was attempted.
 
 Google Play services, Services Framework and other compatibility components remained. A phone without a Google account can still communicate with Google. We did not measure a reduction in network traffic.
 

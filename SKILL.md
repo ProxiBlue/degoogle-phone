@@ -7,6 +7,14 @@ description: "Use for 'degoogle my phone', de-Google or de-Samsung requests, And
 
 Start work when the user asks. Default to a working stock Android phone with less Google dependency. Support audit-only, selected stages, resume and rollback. The user decides what to keep. A Samsung case study supplies leads, never a universal disable list.
 
+## App-specific requests
+
+For one app read [scope and preservation](references/apps/scope.md) and only the relevant guide. Users can also install each as a separate degoogle-APP skill. For a multi-app migration apply the preservation rule to every dependency independently.
+
+[youtube](references/apps/youtube.md) · [whatsapp](references/apps/whatsapp.md) · [nextcloud](references/apps/nextcloud.md) · [immich](references/apps/immich.md) · [messages](references/apps/messages.md) · [byd](references/apps/byd.md) · [wallet](references/apps/wallet.md)
+
+Use the Android migration MCP when available for aggregate sync evidence, endpoint reachability and synthetic rehearsals. Its results never authorise removal. A later app sign-in can add a device-wide account again. Recheck account types, sync, backup destinations and defaults after login.
+
 ## First contact
 
 1. Say that the first pass is read-only. If a critical function is broken, prioritise recovery and pause conflicting changes. Check for an existing private project folder and read only its redacted status before collecting anything new.
