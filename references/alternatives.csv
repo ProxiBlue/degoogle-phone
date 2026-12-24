@@ -1,0 +1,33 @@
+package,category
+org.fdroid.fdroid,app store
+com.aurora.store,app store
+com.looker.droidify,app store
+at.bitfire.davdroid,contacts and calendar sync
+org.fossify.calendar,contacts and calendar sync
+org.fossify.contacts,contacts and calendar sync
+com.nextcloud.client,files
+app.alextran.immich,photos
+org.fossify.gallery,photos
+org.thoughtcrime.securesms,messaging
+org.fossify.messages,messaging
+net.osmand,maps
+net.osmand.plus,maps
+app.organicmaps,maps
+org.mozilla.firefox,browser
+org.mozilla.fennec_fdroid,browser
+com.brave.browser,browser
+com.duckduckgo.mobile.android,browser
+helium314.keyboard,keyboard
+dev.patrickgold.florisboard,keyboard
+org.futo.inputmethod.latin,keyboard
+ch.protonmail.android,mail
+com.zoho.mail,mail
+eu.faircode.email,mail
+com.fsck.k9,mail
+com.onepassword.android,passwords
+com.x8bit.bitwarden,passwords
+com.kunzisoft.keepass.libre,passwords
+com.beemdevelopment.aegis,two-factor codes
+com.authy.authy,two-factor codes
+me.proton.android.pass,passwords
+protect.card_locker,loyalty cards

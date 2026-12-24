@@ -22,7 +22,10 @@ def build(output):
             for path, body in generated.items():
                 z.writestr(name+"/"+path, body)
     common = ['SKILL.md', 'agents/openai.yaml', 'references/migrations.md', 'references/operations.md',
-              'references/privacy.md', 'references/samsung.csv', 'scripts/phone.py']
+              'references/privacy.md', 'references/samsung.csv', 'references/google.csv',
+              'references/oppo.csv', 'references/alternatives.csv', 'scripts/phone.py',
+              'scripts/score.py', 'docs/start-here.md', 'docs/setup-computer.md',
+              'docs/setup-phone.md', 'docs/troubleshooting.md']
     common += [f'references/apps/{name}.md' for name in APPS+['scope']]
     package('degoogle-phone',common+sum(EXTRA.values(),[]),{})
     for app in APPS:

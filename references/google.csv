@@ -1,0 +1,40 @@
+package,description,review_only_not_instructions
+com.google.android.apps.bard,Gemini,optional after approval
+com.google.android.videos,Google TV,optional after approval
+com.google.android.apps.youtube.music,YouTube Music,optional after approval
+com.google.android.apps.aiwallpapers,Google AI Wallpapers,optional after approval
+com.google.android.apps.photos,Google Photos (cloud copy stays; stops backup),optional after approval
+com.google.android.apps.tachyon,Google Meet (dialer video-call option goes),optional after approval
+com.google.android.keep,Google Keep (notes stay in account),optional after approval
+com.google.android.apps.docs,Google Drive (files stay in account),optional after approval
+com.google.android.apps.chromecast.app,Google Home (Chromecast and Nest setup),manual dependency review
+com.google.android.apps.nbu.files,Files by Google,manual dependency review
+com.google.android.calendar,Google Calendar,manual dependency review
+com.google.android.gm,Gmail (also handles other mail accounts),manual dependency review
+com.google.android.youtube,YouTube,manual dependency review
+com.google.android.apps.maps,Google Maps (navigation and location sharing),manual dependency review
+com.google.android.apps.messaging,Google Messages (SMS role and RCS),manual dependency review
+com.google.android.dialer,Google Phone (dialer role),manual dependency review
+com.google.android.contacts,Google Contacts,manual dependency review
+com.google.android.apps.walletnfcrel,Google Wallet (NFC payment and keys),manual dependency review
+com.google.android.projection.gearhead,Android Auto,manual dependency review
+com.google.android.googlequicksearchbox,Google app (assistant role and car voice),manual dependency review
+com.google.android.apps.googleassistant,Assistant shortcut,manual dependency review
+com.google.ar.lens,Google Lens (camera integration),manual dependency review
+com.google.android.feedback,Google feedback,manual dependency review
+com.google.android.apps.wellbeing,Digital Wellbeing (bedtime and focus),manual dependency review
+com.google.android.apps.work.clouddpc,Android Device Policy (work enrolment),protect
+com.google.android.gms,Google Play services,protect
+com.google.android.gsf,Google Services Framework,protect
+com.android.vending,Google Play Store,protect
+com.google.android.webview,Android System WebView,protect
+com.google.android.inputmethod.latin,Gboard (may be only keyboard),protect
+com.google.android.permissioncontroller,Permission controller,protect
+com.google.android.packageinstaller,Package installer,protect
+com.google.android.networkstack,Network stack,protect
+com.google.android.cellbroadcastreceiver,Emergency alerts,protect
+com.google.android.adservices.api,Ad services module (use Ads privacy settings instead),protect
+com.google.android.ext.services,Android system services module,protect
+com.google.android.providers.media.module,Media storage module,protect
+com.google.android.rkpdapp,Remote key provisioning (attestation for banking),protect
+com.google.android.setupwizard,Setup wizard (factory reset recovery),protect

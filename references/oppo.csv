@@ -1,0 +1,53 @@
+package,description,review_only_not_instructions
+com.nearme.instant.platform,OPPO Instant Apps,optional after approval
+com.coloros.operationManual,User manual,optional after approval
+com.heytap.music,HeyTap Music,optional after approval
+com.coloros.karaoke,Karaoke ear return,optional after approval
+com.oplus.omoji,Omoji avatars,optional after approval
+com.coloros.childrenspace,Kids Space,optional after approval
+com.heytap.browser,HeyTap Browser (ad feed),optional after approval
+com.heytap.pictorial,Lock screen Magazine (rotating lock screen images and ads),optional after approval
+com.oplus.aiwriter,AI Writer,optional after approval
+com.oplus.aimemory,AI Mind Space / memory,optional after approval
+com.facebook.appmanager,Facebook App Manager preload,optional after approval
+com.facebook.services,Facebook Services preload,optional after approval
+com.facebook.system,Facebook App Installer preload,optional after approval
+com.microsoft.appmanager,Link to Windows,optional after approval
+com.heytap.market,OPPO App Market,manual dependency review
+com.coloros.phonemanager,Phone Manager (cleaner and virus scan),manual dependency review
+com.oplus.themestore,Theme Store (owns applied theme fonts icons),manual dependency review
+com.oppo.quicksearchbox,Global search (launcher pull-down),manual dependency review
+com.coloros.assistantscreen,Smart Assistant left screen,manual dependency review
+com.oplus.games,Games assistant,manual dependency review
+com.oplus.member,My OPPO community,manual dependency review
+com.oplus.vip,OPPO VIP services,manual dependency review
+com.heytap.mydevices,My devices,manual dependency review
+com.oplus.cast,Screen cast,manual dependency review
+com.coloros.smartsidebar,Smart Sidebar,manual dependency review
+com.coloros.floatassistant,Floating assistant ball,manual dependency review
+com.oplus.contentportal,Content portal,manual dependency review
+com.oplus.statistics.rom,ROM usage statistics,manual dependency review
+com.oplus.crashbox,Crash reporting,manual dependency review
+com.oplus.logkit,Log kit,manual dependency review
+com.oplus.upgradeguide,Post-upgrade guide,manual dependency review
+com.microsoft.deviceintegrationservice,Link to Windows integration,manual dependency review
+com.microsoftsdk.crossdeviceservicebroker,Microsoft cross-device broker,manual dependency review
+com.heytap.htms,HeyTap mobile services,protect
+com.heytap.mcs,HeyTap push messaging,protect
+com.oplus.athena,Memory and background manager,protect
+com.oplus.battery,Battery manager,protect
+com.oplus.securepay,Payment protection,protect
+com.coloros.securepay,Payment protection,protect
+com.oplus.ota,System updates,protect
+com.oplus.sau,System app updates,protect
+com.oplus.romupdate,ROM configuration updates,protect
+com.oplus.cota,Carrier configuration updates,protect
+com.oplus.location,Location service,protect
+com.oplus.wirelesssettings,Wireless settings,protect
+com.oplus.securitypermission,Security permissions,protect
+com.oplus.safecenter,Security centre,protect
+com.oplus.encryption,Encryption,protect
+com.oplus.sos,Emergency SOS,protect
+com.android.launcher,System Launcher (home role),protect
+com.coloros.bootreg,Boot registration,protect
+com.oplus.account,OPPO account framework,protect
