@@ -16,7 +16,7 @@ Use when the owner wants to drop YouTube Premium, watch their regular channels w
 | Route | The owner gets | Needs | Catch |
 |---|---|---|---|
 | Same videos, no account | [NewPipe](https://f-droid.org/en/packages/org.schabi.newpipe/) on the phone, [SmartTube](https://github.com/yuliskov/SmartTube) on an Android TV box, [FreeTube](https://github.com/FreeTubeApp/FreeTube) on a computer. Subscriptions live in the app. No Google account, no Play services. | Nothing to host. | Each device keeps its own list and watched marks. These apps break when YouTube changes. NewPipe is not on Play. SmartTube is on no store and does not run on phones. |
-| One feed in Nextcloud | The Nextcloud [News](https://apps.nextcloud.com/apps/news) app holds one feed per channel. New and read marks sync between browser and phone. A tap opens the video in the app from the first route. | The owner's Nextcloud with News and system cron. A [phone client](https://f-droid.org/en/packages/de.luhmer.owncloudnewsreader/). | A feed, not a player. No resume point. TV not covered. |
+| One feed in Nextcloud | The Nextcloud [News](https://apps.nextcloud.com/apps/news) app holds one feed per channel. New and read marks sync between browser and phone. A tap opens the video in the app from the first route. | The owner's Nextcloud with News and system cron. A [phone client](https://f-droid.org/en/packages/de.luhmer.owncloudnewsreader/). | A feed, not a player. No resume point. TV not covered. YouTube's feed address refuses requests at times, so a large import can drop feeds: count them after the import and add the missing ones later. |
 | Home library | A fetcher saves new episodes of chosen channels to a folder. A media server shows them as series on phone, TV and browser, with watched marks and resume kept on the server. | A computer that stays on, disk space, Docker. | Saving videos breaks YouTube's terms, see Limits. Upkeep is the owner's. |
 | Other places | The maker's site or podcast feed, a broadcaster's app, [Nebula](https://nebula.tv/), [PeerTube](https://f-droid.org/en/packages/org.framasoft.peertube/). | Nothing to host. | Only some channels are there. Nebula is paid. |
 
@@ -28,7 +28,7 @@ Pick one fetcher and one server. Keep a server the owner already runs.
 
 | Part | Choice | Fits | Know before choosing |
 |---|---|---|---|
-| Fetcher | [TubeSync](https://github.com/meeb/tubesync) | Web page to add channels. Tells Plex or Jellyfin when new files land. | Runs in a container. |
+| Fetcher | [TubeSync](https://github.com/meeb/tubesync) | Web page to add channels. Tells Plex or Jellyfin when new files land. | Runs in a container. Its page has no password until the owner sets one. The first check of a channel reads its whole list, even when only new episodes are kept. |
 | Fetcher | [ytdl-sub](https://github.com/jmbannon/ytdl-sub) | One text file lists the channels. Writes names and artwork that Jellyfin, Plex, Kodi and Emby read with no plugin. | No web page. Someone edits the file. |
 | Fetcher and player | [Tube Archivist](https://github.com/tubearchivist/tubearchivist) | Its own searchable web player, with add-ons for Jellyfin and Plex. | Wants 2 GB of memory for a small library and 4 GB for a large one. |
 | Fetcher | [Pinchflat](https://github.com/kieraneglin/Pinchflat) | Simplest to set up. Can delete old episodes on its own. | Last release was September 2025. Check it still works before choosing. |
@@ -39,6 +39,9 @@ Pick one fetcher and one server. Keep a server the owner already runs.
 - Give each row its own keep time: days for news, weeks for comedy, months for documentaries. Favourites stay until the owner removes them.
 - Put the files on the computer that runs the server, so playing at home does not pass through a second machine.
 - Start with three channels and new episodes only. Never fetch a whole back catalogue unasked.
+- Simplest start: name files by date and title, and use a plain video library on the server. Series with season and episode numbers need more setup.
+- The server's own login or PIN stays with the owner. The owner adds the library that points at the fetcher's folder.
+- Keep the fetcher's page on the home network. Give it a memory and processor cap when the computer also runs other services.
 
 ## Where Nextcloud fits
 
@@ -57,3 +60,4 @@ Nextcloud is the feed and the storage, not the player. Its Files app plays a vid
 - Whether NewPipe, SmartTube or FreeTube import the Takeout subscriptions file directly. Look in each app's settings.
 - Prices for Nebula and Plex.
 - How each fetcher copes when YouTube blocks or slows downloads.
+- Whether date-based episode numbers clash on the server for channels that post several clips a day.

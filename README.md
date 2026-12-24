@@ -4,7 +4,7 @@
 
 A set of skills for Claude Code and Codex for reducing Google and Samsung dependencies on a stock Android phone. Start with a read-only audit, choose what needs to keep working, then migrate data and make reversible changes in small batches.
 
-**[Watch an AI de-Google a phone](https://proxiblue.github.io/degoogle-phone/)** · [Download version 1.4.0](https://github.com/ProxiBlue/degoogle-phone/releases/tag/v1.4.0) · [Setup guide for beginners](docs/start-here.md)
+**[Watch an AI de-Google a phone](https://proxiblue.github.io/degoogle-phone/)** · [Download version 1.4.1](https://github.com/ProxiBlue/degoogle-phone/releases/tag/v1.4.1) · [Setup guide for beginners](docs/start-here.md)
 
 The demo replays synthetic MCP tests. It shows how the assistant handles a missing destination and a damaged copy. No phone or login is needed to watch. The MCP server cannot remove services or perform a live migration. The separate skills guide real work with owner approval.
 
