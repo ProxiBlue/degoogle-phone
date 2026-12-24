@@ -4,7 +4,7 @@
 
 A set of skills for Claude Code and Codex for reducing Google and Samsung dependencies on a stock Android phone. Start with a read-only audit, choose what needs to keep working, then migrate data and make reversible changes in small batches.
 
-**[Watch an AI de-Google a phone](https://proxiblue.github.io/degoogle-phone/)** · [Download version 1.3.0](https://github.com/ProxiBlue/degoogle-phone/releases/tag/v1.3.0) · [Setup guide for beginners](docs/start-here.md)
+**[Watch an AI de-Google a phone](https://proxiblue.github.io/degoogle-phone/)** · [Download version 1.4.0](https://github.com/ProxiBlue/degoogle-phone/releases/tag/v1.4.0) · [Setup guide for beginners](docs/start-here.md)
 
 The demo replays synthetic MCP tests. It shows how the assistant handles a missing destination and a damaged copy. No phone or login is needed to watch. The MCP server cannot remove services or perform a live migration. The separate skills guide real work with owner approval.
 
@@ -30,7 +30,9 @@ The project grew out of a Galaxy S26 Ultra migration in Australia. At the initia
 
 ## Choose one app
 
-[youtube](references/apps/youtube.md) · [whatsapp](references/apps/whatsapp.md) · [nextcloud](references/apps/nextcloud.md) · [immich](references/apps/immich.md) · [messages](references/apps/messages.md) · [byd](references/apps/byd.md) · [wallet](references/apps/wallet.md)
+[youtube](references/apps/youtube.md) · [shows](references/apps/shows.md) · [whatsapp](references/apps/whatsapp.md) · [nextcloud](references/apps/nextcloud.md) · [immich](references/apps/immich.md) · [messages](references/apps/messages.md) · [byd](references/apps/byd.md) · [wallet](references/apps/wallet.md)
+
+Want your regular YouTube channels without the Google account or the Premium bill? See [shows](references/apps/shows.md).
 
 No server of your own for photos, files, contacts, calendars or mail? See the [hosted options](references/services.md). You sign up and pay yourself; the skill never does.
 

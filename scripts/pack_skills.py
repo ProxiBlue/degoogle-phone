@@ -4,10 +4,11 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-APPS = "youtube whatsapp nextcloud immich messages byd wallet".split()
+APPS = "youtube shows whatsapp nextcloud immich messages byd wallet".split()
 EXTRA = {
     "nextcloud": ["scripts/check_export.py", "references/services.md"],
     "immich": ["references/services.md"],
+    "shows": ["scripts/shows.py"],
     "whatsapp": ["references/whatsapp.md", "scripts/whatsapp_snapshot.py", "scripts/whatsapp_reader.py"],
 }
 

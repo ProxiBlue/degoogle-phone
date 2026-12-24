@@ -11,7 +11,7 @@ Start work when the user asks. Default to a working stock Android phone with les
 
 For one app read [scope and preservation](references/apps/scope.md) and only the relevant guide. Users can also install each as a separate degoogle-APP skill. For a multi-app migration apply the preservation rule to every dependency independently.
 
-[youtube](references/apps/youtube.md) · [whatsapp](references/apps/whatsapp.md) · [nextcloud](references/apps/nextcloud.md) · [immich](references/apps/immich.md) · [messages](references/apps/messages.md) · [byd](references/apps/byd.md) · [wallet](references/apps/wallet.md)
+[youtube](references/apps/youtube.md) · [shows](references/apps/shows.md) · [whatsapp](references/apps/whatsapp.md) · [nextcloud](references/apps/nextcloud.md) · [immich](references/apps/immich.md) · [messages](references/apps/messages.md) · [byd](references/apps/byd.md) · [wallet](references/apps/wallet.md)
 
 Use the Android migration MCP when available for aggregate sync evidence, endpoint reachability and synthetic rehearsals. Its results never authorise removal. A later app sign-in can add a device-wide account again. Recheck account types, sync, backup destinations and defaults after login. When an account appears that the owner thought was gone, run `accounts` ([operations](references/operations.md#account-trail)) and tell them when it was added and which app asked.
 

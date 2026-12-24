@@ -14,7 +14,7 @@ class Packages(unittest.TestCase):
             output = Path(folder)
             pack_skills.build(output)
             packs = list(output.glob('*.zip'))
-            self.assertEqual(len(packs),8)
+            self.assertEqual(len(packs),9)
             for path in packs:
                 with zipfile.ZipFile(path) as z:
                     self.assertIsNone(z.testzip())
@@ -42,3 +42,22 @@ class Packages(unittest.TestCase):
                     names = z.namelist()
                     self.assertEqual(names.count(name+'/references/services.md'), 1)
                     self.assertEqual(len(names), len(set(names)))
+
+    def test_shows_guide_ships_with_its_script_and_no_private_detail(self):
+        text = (Path(pack_skills.ROOT)/'references/apps/shows.md').read_text(encoding='utf-8')
+        for need in ('## Routes', '## Home library parts', '## Where Nextcloud fits', '## Limits',
+                     'https://www.youtube.com/static?template=terms', 'Only the owner cancels'):
+            self.assertIn(need, text)
+        self.assertNotRegex(text, r'\b(10|192\.168|172\.(1[6-9]|2\d|3[01]))\.\d+\.\d+')
+        for link in re.findall(r'\]\((https://[^)]+)', text):
+            self.assertNotRegex(link, r'[?&](utm_|ref=|aff|partner|via=)')
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder)
+            pack_skills.build(output)
+            for name in ('degoogle-phone', 'degoogle-shows'):
+                with zipfile.ZipFile(output/(name+'.zip')) as z:
+                    names = z.namelist()
+                    self.assertEqual(names.count(name+'/scripts/shows.py'), 1)
+                    self.assertEqual(len(names), len(set(names)))
+            with zipfile.ZipFile(output/'degoogle-shows.zip') as z:
+                self.assertIn('python3 scripts/shows.py', z.read('degoogle-shows/SKILL.md').decode())
