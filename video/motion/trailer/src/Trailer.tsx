@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, staticFile, delayRender, continueRender} from 'remotion';
 import {C, FONT} from './brand';
 
-// "Google suspend me? No. I suspend them." Trailer Short, 1080x1920, 30 fps.
+// "Point your AI at your phone and say: fix it." Trailer Short, 1080x1920, 30 fps.
 // Terminal output is from the real OPPO CPH2629 run (shortened, serial masked).
 
 const MONO = 'DejaVu Sans Mono';
@@ -29,38 +29,81 @@ const Mat: React.FC<{children?: React.ReactNode}> = ({children}) => (
 const fade = (frame: number, start: number, end: number) =>
   Math.min(interpolate(frame, [start, start + 8], [0, 1], clamp), interpolate(frame, [end - 8, end], [1, 0], clamp));
 
-// ---------- Scene A: the hook ----------
-const Hook: React.FC = () => {
+// ---------- Scene A: the old way ----------
+const PKGS = ['com.google.android.apps.bard', 'com.samsung.android.bixby.agent', 'com.google.android.videos', 'com.sec.android.easyMover',
+  'com.google.android.feedback', 'com.samsung.android.app.notes', 'com.google.android.keep', 'com.samsung.android.smartsuggestions',
+  'com.google.android.apps.chromecast.app', 'com.samsung.android.app.moments', 'com.google.android.googlequicksearchbox',
+  'com.samsung.android.dynamiclock', 'com.google.android.apps.nbu.files', 'com.samsung.android.kidsinstaller',
+  'com.google.android.gms.location.history', 'com.samsung.android.app.find', 'com.google.android.setupwizard',
+  'com.google.android.rkpdapp', 'com.samsung.SMT.lang_pt_br_f00', 'com.google.android.contacts'];
+const OldWay: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const q = spring({frame: frame - 4, fps, config: {damping: 13}});
-  const no = spring({frame: frame - S(1.9), fps, config: {damping: 9, stiffness: 160}});
-  const cut = interpolate(frame, [S(2.6), S(3.3)], [0, 1], clamp);
-  const snap = interpolate(frame, [S(3.3), S(4.2)], [0, 1], clamp);
-  const them = spring({frame: frame - S(2.7), fps, config: {damping: 12}});
+  const t1 = spring({frame: frame - S(1.4), fps, config: {damping: 12}});
+  const t2 = spring({frame: frame - S(2.4), fps, config: {damping: 12}});
+  const great = spring({frame: frame - S(6.0), fps, config: {damping: 9, stiffness: 160}});
+  const ifk = interpolate(frame, [S(7.0), S(7.5)], [0, 1], clamp);
+  const scroll = (frame * 3.2) % (PKGS.length * 58);
+  const chip = (o: number, label: string) => (
+    <div style={{background: TERM, border: `4px solid ${C.grid}`, borderRadius: 22, padding: '18px 34px', fontFamily: MONO, fontSize: 46, color: MINT,
+      fontWeight: 700, opacity: o, transform: `translateY(${(1 - o) * 40}px)`, boxShadow: '0 24px 50px rgba(0,0,0,.35)', marginTop: 26}}>{label}</div>
+  );
+  return (
+    <AbsoluteFill>
+      {/* the long list you used to read through */}
+      <AbsoluteFill style={{overflow: 'hidden', padding: '0 50px', opacity: 0.22}}>
+        <div style={{fontFamily: MONO, fontSize: 36, lineHeight: '58px', color: MINT, transform: `translateY(${-scroll}px)`, whiteSpace: 'pre'}}>
+          {[...PKGS, ...PKGS, ...PKGS, ...PKGS].map((p, i) => <div key={i}>☐ {p}</div>)}
+        </div>
+      </AbsoluteFill>
+      <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', flexDirection: 'column', textAlign: 'center', padding: 70}}>
+        <div style={{fontSize: 120, lineHeight: 0.95, fontWeight: 700, color: C.cream, textTransform: 'uppercase', transform: `scale(${q})`}}>
+          De-Google<br />a phone?
+        </div>
+        <div style={{fontSize: 46, color: '#c9dcd3', marginTop: 30, opacity: t1}}>It used to mean</div>
+        {chip(t1, 'Canta')}
+        {chip(t2, 'Universal Android Debloater')}
+        <div style={{fontSize: 150, fontWeight: 700, color: C.pink, marginTop: 70, transform: `scale(${great}) rotate(-5deg)`, opacity: great > 0.01 ? 1 : 0,
+          border: `12px solid ${C.pink}`, borderRadius: 26, padding: '0 40px', lineHeight: 1.1, textTransform: 'uppercase', background: C.green}}>
+          Great tools
+        </div>
+        <div style={{fontSize: 54, color: C.cream, marginTop: 34, opacity: ifk, lineHeight: 1.2}}>
+          …if you know which apps<br />are safe to switch off
+        </div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- Scene A2: the new way ----------
+const NewWay: React.FC = () => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const base = S(9.6);
+  const a = spring({frame: frame - base - 4, fps, config: {damping: 12}});
+  const b = spring({frame: frame - base - S(1.4), fps, config: {damping: 12}});
+  const typeAt = base + S(3.2);
+  const said = 'fix it.';
+  const n = Math.floor(interpolate(frame, [typeAt, typeAt + S(0.7)], [0, said.length], clamp));
+  const box = interpolate(frame, [typeAt - S(0.5), typeAt], [0, 1], clamp);
+  const c = interpolate(frame, [typeAt + S(1.0), typeAt + S(1.5)], [0, 1], clamp);
   return (
     <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', flexDirection: 'column', textAlign: 'center', padding: 70}}>
-      <div style={{fontSize: 150, lineHeight: 0.95, fontWeight: 700, color: C.cream, textTransform: 'uppercase', transform: `scale(${q})`}}>
-        Google<br />suspend me?
+      <div style={{fontSize: 70, fontWeight: 700, color: C.pink, textTransform: 'uppercase', letterSpacing: 4, opacity: a}}>So I made it</div>
+      <div style={{fontSize: 210, lineHeight: 0.92, fontWeight: 700, color: C.cream, textTransform: 'uppercase', transform: `scale(${a})`}}>easier</div>
+      <div style={{fontSize: 80, lineHeight: 1.05, fontWeight: 700, color: C.cream, textTransform: 'uppercase', marginTop: 50,
+        transform: `translateY(${(1 - b) * 60}px)`, opacity: b}}>
+        Point your AI<br />at your phone
       </div>
-      <div style={{fontSize: 260, fontWeight: 700, color: C.pink, margin: '20px 0 0', transform: `scale(${no}) rotate(-8deg)`, opacity: no > 0.01 ? 1 : 0,
-        border: `14px solid ${C.pink}`, borderRadius: 28, padding: '0 50px', lineHeight: 1.05}}>
-        NO.
+      <div style={{marginTop: 50, background: TERM, border: `4px solid ${C.grid}`, borderRadius: 24, padding: '24px 50px', minWidth: 560, textAlign: 'left',
+        fontFamily: MONO, fontSize: 96, fontWeight: 700, color: '#ffffff', opacity: box, boxShadow: '0 30px 60px rgba(0,0,0,.35)'}}>
+        <span style={{color: MINT}}>&gt; </span>{said.slice(0, n)}
+        {n < said.length ? <span style={{display: 'inline-block', width: 46, height: 90, background: MINT, verticalAlign: 'middle', marginLeft: 6}} /> : null}
       </div>
-      {/* the string gets cut: dashed line draws, scissors pass, both halves drop */}
-      <svg width={940} height={170} style={{marginTop: 40, overflow: 'visible'}}>
-        <g transform={`translate(0 ${snap * 60}) rotate(${snap * 9} 0 85)`}>
-          <line x1={0} y1={85} x2={470 * Math.min(1, cut * 2)} y2={85} stroke={C.pink} strokeWidth={12} strokeDasharray="34 20" />
-        </g>
-        <g transform={`translate(0 ${snap * 60}) rotate(${-snap * 9} 940 85)`}>
-          <line x1={470} y1={85} x2={470 + 470 * Math.max(0, cut * 2 - 1)} y2={85} stroke={C.pink} strokeWidth={12} strokeDasharray="34 20" />
-        </g>
-        <text x={470} y={110} textAnchor="middle" fontSize={90} fill={C.cream} opacity={cut > 0 && snap < 1 ? 1 : 0}
-          transform={`rotate(${Math.sin(frame / 2) * 18} 470 85)`}>✂</text>
-      </svg>
-      <div style={{fontSize: 140, lineHeight: 0.95, fontWeight: 700, color: C.cream, textTransform: 'uppercase', marginTop: 30,
-        transform: `translateY(${(1 - them) * 80}px)`, opacity: them}}>
-        I suspend <span style={{color: C.pink}}>them.</span>
+      <div style={{fontSize: 40, marginTop: 70, opacity: c, letterSpacing: 2}}>
+        <span style={{color: C.cream, fontWeight: 700}}>CRAFT </span><span style={{color: C.pink, fontWeight: 700}}>READY</span>
+        <span style={{color: '#c9dcd3'}}>  ·  Privacy First</span>
       </div>
     </AbsoluteFill>
   );
@@ -68,8 +111,9 @@ const Hook: React.FC = () => {
 
 // ---------- Scene B: the terminal ----------
 type Line = {at: number; kind: 'user' | 'tool' | 'out' | 'say' | 'ok' | 'warn' | 'gap'; text: string; type?: number};
-const LINES: Line[] = [
-  {at: 4.9, kind: 'user', text: 'De-Google my phone.', type: 1.3},
+const D = 9.6; // terminal starts after the old-way and 'fix it' cards
+const RAW_LINES: Line[] = [
+  {at: 4.9, kind: 'user', text: 'Fix it: de-Google my phone.', type: 1.5},
   {at: 6.6, kind: 'tool', text: 'phone.py doctor'},
   {at: 7.1, kind: 'ok', text: '✓ OPPO CPH2629 ready'},
   {at: 7.7, kind: 'tool', text: 'phone.py audit  (read-only)'},
@@ -95,12 +139,14 @@ const LINES: Line[] = [
   {at: 26.1, kind: 'warn', text: '✕ Oppo Instant Apps'},
   {at: 26.7, kind: 'warn', text: '  vendor kept it on. Moving on.'},
 ];
-const HEADINGS: [number, number, string, string][] = [
-  [4.5, 10.8, 'Plug in. Ask.', 'One sentence. It checks first.'],
+const LINES = RAW_LINES.map((l) => ({...l, at: l.at + D}));
+const RAW_HEADINGS: [number, number, string, string][] = [
+  [4.5, 10.8, 'Plug in. Say fix it.', 'It reads the phone first'],
   [10.8, 18.8, 'It asks first', 'What must keep working?'],
-  [18.8, 25.9, 'Only what I approve', 'Each change checked'],
+  [18.8, 25.9, 'Only what I OK', 'Switched off, never deleted'],
   [25.9, 30.2, 'Oppo said no', 'Reported, never forced'],
 ];
+const HEADINGS = RAW_HEADINGS.map(([a, b, h, sub]) => [a + D, b + D, h, sub] as [number, number, string, string]);
 
 const Terminal: React.FC = () => {
   const frame = useCurrentFrame();
@@ -169,27 +215,35 @@ const Meter: React.FC<{label: string; value: number; start: number; big?: boolea
 };
 const Results: React.FC = () => {
   const frame = useCurrentFrame();
-  const base = S(30.2);
+  const base = S(39.9);
+  const card = S(43.6); // "And my daily phone?"
+  const k = spring({frame: frame - card, fps: 30, config: {damping: 13}});
+  const nfl = spring({frame: frame - card - S(2.6), fps: 30, config: {damping: 9, stiffness: 180}});
   return (
-    <AbsoluteFill style={{padding: '130px 64px 0', flexDirection: 'column'}}>
+    <AbsoluteFill style={{padding: '120px 64px 0', flexDirection: 'column'}}>
       <div style={{fontSize: 104, fontWeight: 700, color: C.cream, textTransform: 'uppercase', lineHeight: 1}}>17 changes</div>
-      <div style={{fontSize: 52, color: C.pink, marginTop: 14}}>Every one with an undo</div>
-      <div style={{marginTop: 50}}>
+      <div style={{fontSize: 52, color: C.pink, marginTop: 14}}>Every one with an undo · OPPO test run</div>
+      <div style={{marginTop: 40}}>
         {ROWS.map(([name, ok], i) => {
           const a = spring({frame: frame - base - 6 - i * 6, fps: 30, config: {damping: 14}});
           return (
-            <div key={name} style={{display: 'flex', alignItems: 'center', gap: 26, fontSize: 50, color: ok ? C.cream : '#ffc27d', padding: '16px 0',
+            <div key={name} style={{display: 'flex', alignItems: 'center', gap: 26, fontSize: 48, color: ok ? C.cream : '#ffc27d', padding: '14px 0',
               borderBottom: `3px dashed ${C.grid}`, opacity: a, transform: `translateX(${(1 - a) * 60}px)`}}>
               <span style={{fontFamily: MONO, fontWeight: 700, color: ok ? MINT : '#ffc27d', width: 50}}>{ok ? '✓' : '✕'}</span>{name}
             </div>
           );
         })}
       </div>
-      <div style={{marginTop: 70, background: '#173f31', borderRadius: 30, padding: '40px 44px', border: `4px solid ${C.grid}`}}>
-        <div style={{fontSize: 44, color: C.cream, marginBottom: 20}}>How de-Googled am I?</div>
-        <Meter label="First Steps" value={35} start={base + S(2.4)} big />
-        <Meter label="De-Google" value={16} start={base + S(3.2)} />
-        <Meter label="De-OPPO" value={72} start={base + S(3.6)} />
+      <div style={{marginTop: 56, background: '#173f31', borderRadius: 30, padding: '40px 44px', border: `4px solid ${C.grid}`,
+        opacity: k, transform: `translateY(${(1 - k) * 80}px)`, position: 'relative'}}>
+        <div style={{fontSize: 60, fontWeight: 700, color: C.cream, textTransform: 'uppercase'}}>My daily phone</div>
+        <div style={{fontSize: 40, color: '#c9dcd3', marginTop: 6, marginBottom: 26}}>Samsung SM-S948B · measured today</div>
+        <Meter label="De-Googled" value={76} start={card + S(1.0)} big />
+        <Meter label="De-Google" value={72} start={card + S(1.6)} />
+        <Meter label="De-Samsung" value={85} start={card + S(1.9)} />
+        <div style={{position: 'absolute', right: 30, bottom: -70, fontSize: 84, fontWeight: 700, color: C.pink, textTransform: 'uppercase',
+          border: `8px solid ${C.pink}`, borderRadius: 20, padding: '0 24px', background: C.green,
+          transform: `scale(${nfl}) rotate(6deg)`, opacity: nfl > 0.01 ? 1 : 0}}>Not for long</div>
       </div>
     </AbsoluteFill>
   );
@@ -198,7 +252,7 @@ const Results: React.FC = () => {
 // ---------- Scene D: end card ----------
 const End: React.FC = () => {
   const frame = useCurrentFrame();
-  const base = S(36.4);
+  const base = S(48.6);
   const a = spring({frame: frame - base, fps: 30, config: {damping: 10}});
   const b = interpolate(frame, [base + S(1.0), base + S(1.6)], [0, 1], clamp);
   const c = interpolate(frame, [base + S(2.0), base + S(2.6)], [0, 1], clamp);
@@ -206,13 +260,13 @@ const End: React.FC = () => {
     <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', flexDirection: 'column', textAlign: 'center', padding: 70}}>
       <div style={{fontSize: 230, fontWeight: 700, color: C.pink, textTransform: 'uppercase', transform: `scale(${a}) rotate(-4deg)`, lineHeight: 1}}>Beat me.</div>
       <div style={{fontSize: 84, fontWeight: 700, color: C.cream, textTransform: 'uppercase', lineHeight: 1.05, marginTop: 60, opacity: b}}>
-        Point your AI<br />at your phone
+        Point your AI<br />at your phone.<br /><span style={{color: C.pink}}>Say: fix it.</span>
       </div>
       <svg width={860} height={60} style={{margin: '40px 0', opacity: b}}>
         <line x1={0} y1={30} x2={860 * b} y2={30} stroke={C.pink} strokeWidth={10} strokeDasharray="30 18" />
       </svg>
-      <div style={{fontFamily: MONO, fontSize: 44, color: MINT, opacity: c}}>github.com/ProxiBlue/<br />degoogle-phone</div>
-      <div style={{fontSize: 46, color: C.cream, marginTop: 70, opacity: c}}>Google suspend me? No. <span style={{color: C.pink}}>I suspend them.</span></div>
+      <div style={{fontFamily: MONO, fontSize: 48, color: MINT, opacity: c}}>craftready.store/blog</div>
+      <div style={{fontSize: 36, color: '#c9dcd3', marginTop: 70, opacity: c}}>Google suspend me? No. <span style={{color: C.pink}}>I suspend them.</span></div>
       <div style={{fontSize: 56, fontWeight: 700, marginTop: 90, opacity: c, letterSpacing: 2}}>
         <span style={{color: C.cream}}>CRAFT </span><span style={{color: C.pink}}>READY</span>
         <span style={{color: C.cream, fontWeight: 400, fontSize: 40}}>  ·  Privacy First</span>
@@ -221,16 +275,17 @@ const End: React.FC = () => {
   );
 };
 
-export const TRAILER_SECONDS = 43;
+export const TRAILER_SECONDS = 56;
 
 export const Trailer: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <Mat>
-      <AbsoluteFill style={{opacity: fade(frame, -8, S(4.6))}}><Hook /></AbsoluteFill>
-      <AbsoluteFill style={{opacity: fade(frame, S(4.4), S(30.3))}}><Terminal /></AbsoluteFill>
-      <AbsoluteFill style={{opacity: fade(frame, S(30.1), S(36.5))}}><Results /></AbsoluteFill>
-      <AbsoluteFill style={{opacity: fade(frame, S(36.3), S(TRAILER_SECONDS) + 9)}}><End /></AbsoluteFill>
+      <AbsoluteFill style={{opacity: fade(frame, -8, S(9.7))}}><OldWay /></AbsoluteFill>
+      <AbsoluteFill style={{opacity: fade(frame, S(9.5), S(14.3))}}><NewWay /></AbsoluteFill>
+      <AbsoluteFill style={{opacity: fade(frame, S(14.1), S(40.0))}}><Terminal /></AbsoluteFill>
+      <AbsoluteFill style={{opacity: fade(frame, S(39.8), S(48.7))}}><Results /></AbsoluteFill>
+      <AbsoluteFill style={{opacity: fade(frame, S(48.5), S(TRAILER_SECONDS) + 9)}}><End /></AbsoluteFill>
     </Mat>
   );
 };

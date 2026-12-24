@@ -1,10 +1,11 @@
 {"lines": [
-  {"at": 0.15, "text": "Google suspend me? No."},
-  {"at": 2.8, "text": "I suspend them."},
-  {"at": 4.8, "text": "I plugged my phone into my computer and asked my AI to de-Google it."},
-  {"at": 11.0, "text": "It checks first, then asks what must keep working. My car key, my wallet, my email."},
-  {"at": 18.9, "text": "Then it switches off only what I approve, one at a time, and checks each one."},
-  {"at": 25.9, "text": "The phone maker refused one. It told me, and moved on."},
-  {"at": 30.4, "text": "Seventeen changes. Every one can be undone. I'm thirty-five out of a hundred."},
-  {"at": 36.4, "text": "Beat me. Point your AI at your phone. The link is below."}
+  {"at": 0.2, "text": "De-Googling a phone used to mean Canta, or Universal Android Debloater."},
+  {"at": 6.0, "text": "Great tools, if you know which apps are safe to switch off."},
+  {"at": 9.9, "text": "So I made it easier. Point your AI at your phone, and say: fix it."},
+  {"at": 15.6, "text": "It works from a checked list. It looks first, then asks what must keep working. My car key, my wallet, my email."},
+  {"at": 26.8, "text": "Then it switches off only what I approve. Nothing is deleted, and each change is checked."},
+  {"at": 35.6, "text": "The phone maker refused one. It told me, and moved on."},
+  {"at": 40.2, "text": "Seventeen changes. Every one can be undone."},
+  {"at": 43.6, "text": "And my daily phone? Seventy-six out of a hundred. Not for long."},
+  {"at": 48.8, "text": "Beat me. Point your AI at your phone, and say: fix it. The link is below."}
 ]}

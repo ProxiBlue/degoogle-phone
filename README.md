@@ -2,13 +2,27 @@
 
 **Point your AI at your phone and ask it to de-Google (and de-Samsung) it, to the level you want.** Tools to debloat phones already exist: [Canta](https://github.com/samolego/Canta) and [Universal Android Debloater](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation) are good ones, if you know which apps are safe to switch off. This one needs no app and no package lists. Say "fix it" and the assistant audits, asks what must keep working, makes reversible changes and shows a results table and a "How de-Googled are you?" score after every batch.
 
-A set of Codex skills for reducing Google and Samsung dependencies on a stock Android phone. Start with a read-only audit, choose what needs to keep working, then migrate data and make reversible changes in small batches.
+A set of skills for Claude Code and Codex for reducing Google and Samsung dependencies on a stock Android phone. Start with a read-only audit, choose what needs to keep working, then migrate data and make reversible changes in small batches.
 
-**[Watch an AI de-Google a phone](https://proxiblue.github.io/degoogle-phone/)** · [Download version 1.2.0](https://github.com/ProxiBlue/degoogle-phone/releases/tag/v1.2.0) · [Setup guide for beginners](docs/start-here.md)
+**[Watch an AI de-Google a phone](https://proxiblue.github.io/degoogle-phone/)** · [Download version 1.3.0](https://github.com/ProxiBlue/degoogle-phone/releases/tag/v1.3.0) · [Setup guide for beginners](docs/start-here.md)
 
 The demo replays synthetic MCP tests. It shows how the assistant handles a missing destination and a damaged copy. No phone or login is needed to watch. The MCP server cannot remove services or perform a live migration. The separate skills guide real work with owner approval.
 
 > **DeGoogle my phone. Keep Android Auto, banking and my car key working. Show me the plan before making changes.**
+
+## One line, no install
+
+Plug the phone into your computer, open Claude Code or Codex and paste one of these. The assistant fetches the skill from this page, looks first and changes nothing until you approve a plan.
+
+```text
+Use this skill: https://github.com/ProxiBlue/degoogle-phone and fix my phone.
+```
+
+One app at a time works too:
+
+```text
+Use this skill: https://github.com/ProxiBlue/degoogle-phone and replace Google Photos.
+```
 
 The project grew out of a Galaxy S26 Ultra migration in Australia. At the initial checkpoint that phone had **no Google account**, **76 disabled packages** and **two more absent** from the owner profile. It still runs stock firmware. The experience also exposed a serious dependency when a digital car key disappeared. That is why the skill asks about recovery options before account removal.
 
@@ -20,7 +34,7 @@ The project grew out of a Galaxy S26 Ultra migration in Australia. At the initia
 
 No server of your own for photos, files, contacts, calendars or mail? See the [hosted options](references/services.md). You sign up and pay yourself; the skill never does.
 
-Download one ZIP from the [release assets](https://github.com/ProxiBlue/degoogle-phone/releases/latest) and extract it into your Codex skills directory. Choose the main package for the full workflow or one app package for a narrower review. The individual packages work independently.
+Download one ZIP from the [release assets](https://github.com/ProxiBlue/degoogle-phone/releases/latest) and extract it into your skills directory: `~/.claude/skills/` for Claude Code or `~/.codex/skills/` for Codex. Choose the main package for the full workflow or one app package for a narrower review. The individual packages work independently.
 
 For developers, build standalone ZIPs with `python3 scripts/pack_skills.py`. The archives appear in `dist/`. Start a new session and invoke e.g. `$degoogle-youtube`. The main skill includes all guides. [Run the local MCP rehearsal](demo/README.md).
 
@@ -28,15 +42,16 @@ For developers, build standalone ZIPs with `python3 scripts/pack_skills.py`. The
 
 **New to this? Read the [step-by-step setup guide](docs/start-here.md)**, with pages for [your computer](docs/setup-computer.md) (Windows, Mac, Linux), [your phone](docs/setup-phone.md) (Samsung, Pixel, OPPO, OnePlus, Xiaomi and others) and [troubleshooting](docs/troubleshooting.md). The short version for experienced users follows.
 
-1. Download the release ZIP above and inspect the files. Extract the enclosed `degoogle-phone` folder into `~/.codex/skills/` or your configured Codex skills directory. Check that the path ends in `skills/degoogle-phone/SKILL.md`.
-2. Start a new Codex session in a private local workspace. Use **“DeGoogle my phone”** or explicitly invoke **`$degoogle-phone`**.
+1. Download the release ZIP above and inspect the files. Extract the enclosed `degoogle-phone` folder into `~/.claude/skills/` (Claude Code) or `~/.codex/skills/` (Codex). Check that the path ends in `skills/degoogle-phone/SKILL.md`.
+2. Start a new Claude Code or Codex session in a private local workspace. Use **“DeGoogle my phone”** or invoke the skill by name (`/degoogle-phone` in Claude Code, `$degoogle-phone` in Codex).
 3. For direct device checks, install [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) and Python 3.9 or newer. Connect your own phone by USB, enable USB debugging and authorise only your trusted computer. You can also ask for a guided Settings walkthrough without ADB.
-4. Tell Codex what you use every day. Check the selected device, protected apps, backups and proposed changes before approving a batch. Turn USB debugging off when maintenance is complete.
+4. Tell the assistant what you use every day. Check the selected device, protected apps, backups and proposed changes before approving a batch. Turn USB debugging off when maintenance is complete.
 
 Prefer Git? Clone directly into your skills directory on macOS or Linux. The MCP rehearsal is optional and has its own setup.
 
 ```sh
-git clone https://github.com/ProxiBlue/degoogle-phone.git "${CODEX_HOME:-$HOME/.codex}/skills/degoogle-phone"
+git clone https://github.com/ProxiBlue/degoogle-phone.git ~/.claude/skills/degoogle-phone   # Claude Code
+git clone https://github.com/ProxiBlue/degoogle-phone.git "${CODEX_HOME:-$HOME/.codex}/skills/degoogle-phone"   # Codex
 ```
 
 ### Try these prompts
@@ -89,13 +104,13 @@ A wallet-based NFC car key initially worked and later disappeared. Its reactivat
 | Part | How it works |
 |---|---|
 | Discovery | The Python helper checks one USB device, the active owner profile, build, package states, selected roles and settings. It keeps a private baseline and a journal. |
-| Planning | Codex compares the phone with your priorities and the [86-entry Samsung example](references/samsung.csv). The example is for review only. |
+| Planning | The assistant compares the phone with your priorities and the [86-entry Samsung example](references/samsung.csv). The example is for review only. |
 | Package changes | The helper accepts one explicitly approved package at a time from the `optional after approval` rows of the Google catalogue and the phone maker's catalogue (Samsung, or OPPO/OnePlus/realme). It shows the latest foreground use, checks the current state, records the previous override for rollback and detects OEM refusals. |
 | Second opinion | For apps outside those catalogues, `crosscheck` downloads the Universal Android Debloater list (Canta uses the same one) and rates the phone's apps against it. Only its Recommended rating can be switched off, one approved app at a time. Protected apps such as Play services stay protected. |
 | Settings | Bluetooth and Wi-Fi scanning and Private DNS are changed through the helper with the previous value journalled for restore. Ads privacy, diagnostics and assistant changes are guided on the phone's own Settings pages. |
-| Migration | Codex guides exports, imports, supported sync tools and checks. A local helper compares structural counts in vCard and iCalendar files. Counts alone cannot verify a migration. |
+| Migration | The assistant guides exports, imports, supported sync tools and checks. A local helper compares structural counts in vCard and iCalendar files. Counts alone cannot verify a migration. |
 | Recovery | Interrupted changes need reconciliation. Restore applies only to verified disables recorded by this helper. It cannot recover a deleted account, credential or wallet key. |
-| Reporting | The helper produces a printable HTML summary of tracked package actions. Ask Codex to include manual changes, untested features and remaining risks in a shareable report. |
+| Reporting | The helper produces a printable HTML summary of tracked package actions. Ask the assistant to include manual changes, untested features and remaining risks in a shareable report. |
 
 ## Safety and scope
 
