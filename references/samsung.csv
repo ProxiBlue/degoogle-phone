@@ -77,3 +77,11 @@ com.samsung.android.stickercenter,Sticker Centre,optional after approval
 com.samsung.android.visionintelligence,Bixby Vision,manual dependency review
 com.samsung.android.dynamiclock,Dynamic Lock Screen,manual dependency review
 com.samsung.android.app.moments,Samsung Moments,manual dependency review
+com.samsung.android.mobileservice,Samsung mobile services (Group Sharing; signs in Samsung accounts),optional after approval
+com.osp.app.signin,Samsung account app,manual dependency review
+com.sec.android.app.samsungapps,Galaxy Store (updates Samsung apps),manual dependency review
+com.samsung.android.fmm,Find My Mobile (lost phone locate and lock),protect
+com.samsung.android.kgclient,Knox Guard (removal locks the phone),protect
+com.samsung.android.dkey,Digital Key (car and door keys),protect
+com.wssyncmldm,Software update,protect
+com.sec.android.soagent,Software update agent,protect

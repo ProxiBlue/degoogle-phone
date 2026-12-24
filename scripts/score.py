@@ -11,10 +11,21 @@ from urllib.parse import quote
 REFERENCES = Path(__file__).resolve().parents[1] / 'references'
 REPO = 'https://github.com/ProxiBlue/degoogle-phone'
 LEADERBOARD = REPO + '/issues?q=is%3Aissue+is%3Aopen+label%3Aleaderboard'
+CAMPAIGN = 'i-suspend-google'
+
+
+def craft_link(medium, content=None):
+    """Craft Ready link tagged with where the visitor came from. Only the link carries the tag;
+    the skill itself never contacts any server."""
+    tags = 'utm_source=degoogle-phone&utm_medium=%s&utm_campaign=%s' % (medium, CAMPAIGN)
+    return 'https://craftready.store/?' + tags + ('&utm_content=' + content if content else '')
+
+
 MADE_BY = ('Made by ProxiBlue', 'https://github.com/ProxiBlue',
-           'Also from us: Craft Ready cut-file converters', 'https://craftready.store')
+           'Also from us: Craft Ready cut-file converters', craft_link('score-card'))
 GOOGLE_ROLES = ('BROWSER', 'SMS', 'DIALER', 'ASSISTANT', 'WALLET')
-MAKER_ACCOUNTS = {'samsung': ('com.osp.app.signin', 'com.samsung.android.mobileservice'),
+MAKER_ACCOUNTS = {'samsung': ('com.osp.app.signin', 'com.samsung.android.mobileservice',
+                              'com.samsung.android.coreapps', 'com.samsung.account.business'),
                   'oppo': ('com.oplus.account', 'com.heytap.account', 'com.oppo.usercenter'),
                   'oneplus': ('com.oplus.account', 'com.heytap.account', 'com.oneplus.account'),
                   'realme': ('com.oplus.account', 'com.heytap.account')}
@@ -151,4 +162,4 @@ def card(result, esc):
             '<a href="%s">View leaderboard</a></p>'
             '<p><small><a href="%s">%s</a> · <a href="%s">%s</a></small></p></section>'
             % (result['total'], esc(result['badge']), meters, rows, esc(share_text(result)),
-               esc(issue_link(result)), LEADERBOARD, MADE_BY[1], MADE_BY[0], MADE_BY[3], MADE_BY[2]))
+               esc(issue_link(result)), LEADERBOARD, MADE_BY[1], MADE_BY[0], esc(MADE_BY[3]), MADE_BY[2]))

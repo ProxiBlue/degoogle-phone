@@ -21,6 +21,8 @@ Ask your assistant to **"run the setup check"**. It prints one of the messages b
 
 **Something stopped working after a batch.** Tell the assistant: *"Something broke after the last batch. Find the change to undo."* Every change in the results table has an undo command.
 
+**A Google or Samsung account came back after I removed it.** Ask the assistant: *"Why is this account on my phone?"* It reads the phone's account log and tells you when the account was added and which app asked you to sign in, for example YouTube. Signing in to that app adds the account again.
+
 **I changed phones, reset the phone or updated the system.** Tell the assistant. It starts a fresh check and does not replay old changes blindly.
 
 **Is it safe to tick "Always allow from this computer"?** Only on your own computer. Anyone using that computer could then control the phone over USB while debugging is on. Revoke it when you finish.

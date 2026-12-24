@@ -1,6 +1,6 @@
 # De-Google My Phone
 
-**Point your AI at your phone and ask it to de-Google (and de-Samsung) it, to the level you want.** Tools to debloat phones already exist. This one needs no app and no package lists: the assistant audits, asks what must keep working, makes reversible changes and shows a results table and a "How de-Googled are you?" score after every batch.
+**Point your AI at your phone and ask it to de-Google (and de-Samsung) it, to the level you want.** Tools to debloat phones already exist: [Canta](https://github.com/samolego/Canta) and [Universal Android Debloater](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation) are good ones, if you know which apps are safe to switch off. This one needs no app and no package lists. Say "fix it" and the assistant audits, asks what must keep working, makes reversible changes and shows a results table and a "How de-Googled are you?" score after every batch.
 
 A set of Codex skills for reducing Google and Samsung dependencies on a stock Android phone. Start with a read-only audit, choose what needs to keep working, then migrate data and make reversible changes in small batches.
 
@@ -87,8 +87,9 @@ A wallet-based NFC car key initially worked and later disappeared. Its reactivat
 | Part | How it works |
 |---|---|
 | Discovery | The Python helper checks one USB device, the active owner profile, build, package states, selected roles and settings. It keeps a private baseline and a journal. |
-| Planning | Codex compares the phone with your priorities and the [78-entry Samsung example](references/samsung.csv). The example is for review only. |
+| Planning | Codex compares the phone with your priorities and the [86-entry Samsung example](references/samsung.csv). The example is for review only. |
 | Package changes | The helper accepts one explicitly approved package at a time from the `optional after approval` rows of the Google catalogue and the phone maker's catalogue (Samsung, or OPPO/OnePlus/realme). It shows the latest foreground use, checks the current state, records the previous override for rollback and detects OEM refusals. |
+| Second opinion | For apps outside those catalogues, `crosscheck` downloads the Universal Android Debloater list (Canta uses the same one) and rates the phone's apps against it. Only its Recommended rating can be switched off, one approved app at a time. Protected apps such as Play services stay protected. |
 | Settings | Bluetooth and Wi-Fi scanning and Private DNS are changed through the helper with the previous value journalled for restore. Ads privacy, diagnostics and assistant changes are guided on the phone's own Settings pages. |
 | Migration | Codex guides exports, imports, supported sync tools and checks. A local helper compares structural counts in vCard and iCalendar files. Counts alone cannot verify a migration. |
 | Recovery | Interrupted changes need reconciliation. Restore applies only to verified disables recorded by this helper. It cannot recover a deleted account, credential or wallet key. |
@@ -116,3 +117,11 @@ To report a compatibility issue, include the Android version, phone model, affec
 ## WhatsApp and Nextcloud
 
 The [WhatsApp guide](references/whatsapp.md) covers encrypted USB snapshots, verification and a separate offline reader for exported chats. Native WhatsApp recovery remains unverified.
+
+## Credit
+
+For apps outside its own catalogues, the helper can download the package list of [Universal Android Debloater](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation), which [Canta](https://github.com/samolego/Canta) also uses, and rate your phone's apps against it. The list is their work (GPL-3.0). It is fetched on request and never copied into this repository. This helper treats it as a second opinion: its own protected list wins, it only switches apps off, and every change keeps an undo.
+
+## Made by
+
+[ProxiBlue](https://github.com/ProxiBlue). Also from us: [Craft Ready cut-file converters](https://craftready.store/?utm_source=degoogle-phone&utm_medium=readme&utm_campaign=i-suspend-google).

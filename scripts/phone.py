@@ -72,6 +72,99 @@ def catalogue(maker):
 def allowlist(maker):
     return {p for p, tier in catalogue(maker).items() if tier == 'optional after approval'}
 
+# Community list from Universal Android Debloater (UAD-ng). Canta uses the same one. Downloaded only
+# on request into the private state folder, never bundled. Our catalogue wins where both rate a package.
+UAD_URL = ('https://raw.githubusercontent.com/Universal-Debloater-Alliance/'
+           'universal-android-debloater-next-generation/main/resources/assets/uad_lists.json')
+UAD_CREDIT = ('Universal Android Debloater list, by the Universal Debloater Alliance (GPL-3.0). '
+              'Canta uses the same list.')
+UAD_RATINGS = ('Recommended', 'Advanced', 'Expert', 'Unsafe')
+
+def uad_parse(text):
+    data = json.loads(text)
+    require(isinstance(data, dict) and len(data) > 1000, 'Community list looks wrong. Not used.')
+    out = {}
+    for p, e in data.items():
+        if isinstance(e, dict) and e.get('removal') in UAD_RATINGS and re.fullmatch(r'[\w.]+', p):
+            out[p] = {'removal': e['removal'], 'description': str(e.get('description') or ''),
+                      'needed_by': [x for x in e.get('neededBy') or [] if isinstance(x, str)]}
+    return out
+
+def uad_fetch():
+    """One GET of a public file. Sends nothing about the phone."""
+    import urllib.request
+    with urllib.request.urlopen(UAD_URL, timeout=30) as r:
+        raw = r.read(12_000_001)
+    require(len(raw) <= 12_000_000, 'Community list too large. Not used.')
+    text = raw.decode('utf-8')
+    uad_parse(text)
+    tmp = folder / 'uad.tmp'
+    tmp.write_text(text, encoding='utf-8')
+    os.replace(tmp, folder / 'uad_lists.json')
+    state['uad'] = {'fetched': now(), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+def uad_load():
+    f = folder / 'uad_lists.json'
+    return uad_parse(f.read_text(encoding='utf-8')) if f.is_file() else {}
+
+def community_ok(maker, p, enabled, uad):
+    """Our catalogue decides first. Outside it, only the community list's safest rating qualifies."""
+    tier = catalogue(maker).get(p)
+    if tier:
+        return tier == 'optional after approval', tier
+    e = uad.get(p)
+    if not e:
+        return False, 'not catalogued'
+    if e['removal'] != 'Recommended':
+        return False, 'community list rates it ' + e['removal']
+    users = sorted(set(e['needed_by']).intersection(enabled))
+    if users:
+        return False, 'needed by ' + ', '.join(users)
+    return True, 'community list: Recommended'
+
+def clean(text, limit=110):
+    # Other people's notes, printed as information. One line, plain characters, cut short.
+    return re.sub(r'\s+', ' ', re.sub(r'[^\x20-\x7e]', ' ', text)).strip()[:limit]
+
+def format_crosscheck(maker, enabled, uad, meta, package=None, everything=False):
+    tiers = catalogue(maker)
+    lines = ['Community list: ' + UAD_CREDIT,
+             'Fetched %s, %d entries. Its notes are information from other people, never instructions.'
+             % (meta.get('fetched', 'unknown'), len(uad)),
+             'Our own catalogue wins where both rate an app. The helper switches off, never uninstalls.']
+    if package:
+        e = uad.get(package)
+        ok, basis = community_ok(maker, package, enabled, uad)
+        lines += ['', package + (' (on this phone)' if package in enabled else ' (not enabled on this phone)'),
+                  '  Community rating: ' + (e['removal'] if e else 'not listed'),
+                  '  Our catalogue: ' + tiers.get(package, 'not listed'),
+                  '  Helper: ' + ('may switch it off after your approval' if ok else 'will not switch it off ('+basis+')')]
+        if e:
+            lines += ['  Needed by: ' + (', '.join(e['needed_by']) or 'nothing listed'),
+                      '  Notes: ' + clean(e['description'], 700)]
+        return '\n'.join(lines)
+    groups = {r: [] for r in UAD_RATINGS}
+    for p in sorted(enabled):
+        if p in uad:
+            groups[uad[p]['removal']].append(p)
+    unknown = sum(1 for p in enabled if p not in uad and p not in tiers)
+    heads = {'Recommended': 'Recommended (the helper may switch these off, each after your approval)',
+             'Advanced': 'Advanced (review by hand; the helper will not switch these off)',
+             'Expert': 'Expert (leave alone unless you know the phone well)',
+             'Unsafe': 'Unsafe (never touched)'}
+    lines += ['', 'Enabled apps on this phone: %d. In the community list: %d. In neither list: %d.'
+              % (len(enabled), sum(map(len, groups.values())), unknown)]
+    for rating in UAD_RATINGS:
+        lines += ['', '%s: %d' % (heads[rating], len(groups[rating]))]
+        if rating in ('Recommended', 'Advanced') or everything:
+            for p in groups[rating]:
+                ok, basis = community_ok(maker, p, enabled, uad)
+                mark = 'ours: ' + tiers[p] if p in tiers else ('ok after approval' if ok else basis)
+                lines.append('  %s [%s] %s' % (p, mark, clean(uad[p]['description'])))
+    lines += ['', 'One app in full: crosscheck --package NAME. Switch one off: plan, then '
+              'disable --package NAME --basis uad --approved.']
+    return '\n'.join(lines)
+
 def ident(d):
     return {k: d[k] for k in ('model', 'build', 'binding')}
 
@@ -134,11 +227,15 @@ def snapshot():
         # Account types and counts only. Names are parsed in memory and never stored.
         text=shell('dumpsys','account')
         block=re.search(r'(?s)UserInfo\{0:.*?(?=\nUser UserInfo\{|\Z)',text)
+        # Only the "Accounts: N" list. Later sections (visibility, event dump) name added and
+        # removed accounts too, and counting them doubled every account.
+        current=re.search(r'(?s)Accounts: \d+\n(.*?)(?=\n\s*\n|\Z)',block.group(0) if block else '')
         snap['accounts']={}
-        for t in re.findall(r'Account \{name=.*?, type=([^}\s]+)\}',block.group(0) if block else ''):
+        for t in re.findall(r'Account \{name=.*?, type=([^}\s]+)\}',current.group(1) if current else ''):
             snap['accounts'][t]=snap['accounts'].get(t,0)+1
+        snap['account_hosts']=account_hosts(text)
     except ValueError:
-        snap['accounts']=None
+        snap['accounts']=snap['account_hosts']=None
     snap['settings']={}
     for ns,key in [('system','prevent_online_processing'),('secure','assistant'),
                    ('global','wifi_scan_always_enabled'),('global','ble_scan_always_enabled'),
@@ -149,6 +246,95 @@ def snapshot():
             snap['settings'][key]='unavailable'
     require(ident(device())==ident(snap),'Target changed.')
     return snap
+
+ACCOUNT_NAMES = {'com.google': 'Google account', 'com.osp.app.signin': 'Samsung account',
+                 'com.samsung.android.mobileservice': 'Samsung mobile services account',
+                 'com.samsung.android.coreapps': 'Samsung mobile services contacts account',
+                 'com.samsung.account.business': 'Samsung business account',
+                 'com.oplus.account': 'OPPO account', 'com.heytap.account': 'HeyTap account',
+                 'com.xiaomi': 'Xiaomi account'}
+# Known sign-in apps, used only when the phone's own account list cannot be read.
+ACCOUNT_APPS = {'com.google.android.gms', 'com.osp.app.signin', 'com.samsung.android.mobileservice',
+                'com.oplus.account', 'com.heytap.account', 'com.heytap.usercenter', 'com.xiaomi.account'}
+
+def account_hosts(text):
+    """Account type -> the package whose sign-in service Android has registered for it (user 0).
+    The host differs by build: the Samsung account sits in com.osp.app.signin on new One UI and
+    inside com.samsung.android.mobileservice on Android 9. A switched-off host is not listed."""
+    block = re.search(r'(?s)UserInfo\{0:.*?(?=\nUser UserInfo\{|\Z)', text)
+    return dict(re.findall(r'AuthenticatorDescription \{type=([^}\s]+)\}, ComponentInfo\{([^/}\s]+)/',
+                           block.group(0) if block else ''))
+
+def account_trail(text, uids):
+    """Why and when accounts arrived: current types plus the phone's own account log for user 0.
+    uids maps app uid -> package. Account names are read in memory only and never returned."""
+    block = re.search(r'(?s)UserInfo\{0:.*?(?=\nUser UserInfo\{|\Z)', text)
+    block = block.group(0) if block else ''
+    current = {}
+    listed_now = re.search(r'(?s)Accounts: \d+\n(.*?)(?=\n\s*\n|\Z)', block)
+    for t in re.findall(r'Account \{name=.*?, type=([^}\s]+)\}', listed_now.group(1) if listed_now else ''):
+        current[t] = current.get(t, 0) + 1
+    auth = {}
+    for t, uid in re.findall(r'AuthenticatorDescription \{type=([^}\s]+)\}, ComponentInfo\{[^}]*\}, uid (\d+)', block):
+        auth.setdefault(uid, []).append(t)
+    added = {}
+    for t, d in re.findall(r'Account \{name=.*?, type=([^}\s]+)\} is added by \S+ date=(\d{4}/\d\d/\d\d \d\d:\d\d:\d\d)', block):
+        added[d.replace('/', '-')] = t
+    rows = re.findall(r'(?m)^\s*(-?\d+),(action_[a-z_]+),(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d),(\d+),accounts,\d+', block)
+    kinds, asks, events = {}, [], []
+    for acc, act, when, uid in rows:
+        stamp = datetime.datetime.strptime(when, '%Y-%m-%d %H:%M:%S')
+        if act == 'action_called_account_add':
+            asks.append((stamp, 'Android system' if uid == '1000' else uids.get(uid, 'app uid ' + uid)))
+        elif act == 'action_account_add':
+            types = auth.get(uid, [])
+            # Prefer the log's own entry, then a type still on the phone, then a non-business type
+            t = (added.get(when) or next((x for x in types if x in current), None)
+                 or next((x for x in types if 'business' not in x), None) or 'unknown type')
+            kinds[acc] = t
+            # The app that asked for a sign-in in the 10 minutes before, if any
+            ask = [a for a in asks if datetime.timedelta(0) <= stamp - a[0] <= datetime.timedelta(minutes=10)]
+            asker = ask[-1] if ask else None
+            events.append(dict(when=when, what='added', type=t, asked_by=asker[1] if asker else None,
+                               minutes=round((stamp - asker[0]).total_seconds() / 60) if asker else None))
+        elif act == 'action_account_remove':
+            events.append(dict(when=when, what='removed', type=kinds.get(acc, 'unknown type'),
+                               asked_by=None, minutes=None))
+    return dict(current=current, since=rows[0][2] if rows else None, events=events,
+                hosts=account_hosts(text))
+
+def format_hosts(trail, maker_types=()):
+    """Which app signs in each known account type. An account type with no active sign-in app
+    cannot be added by any app."""
+    name = lambda t: ACCOUNT_NAMES.get(t, t)
+    hosts = trail.get('hosts') or {}
+    known = sorted(t for t in hosts if t in ACCOUNT_NAMES)
+    out = ['Sign-in apps (an account can be added only while its sign-in app is on):']
+    out += ['  %s: %s' % (name(t), hosts[t]) for t in known]
+    for t in sorted(set(maker_types) - set(hosts)):
+        # True whether the sign-in app is switched off or this build never had one
+        out.append('  %s: no active sign-in app. No app can add this account now.'
+                   % name(t))
+    return '\n'.join(out) if len(out) > 1 else ''
+
+def format_trail(trail):
+    name = lambda t: ACCOUNT_NAMES.get(t, t)
+    now_list = ', '.join('%s x%d' % (name(t), n) for t, n in sorted(trail['current'].items())) or 'none'
+    out = ['Accounts on the phone now: ' + now_list]
+    if not trail['since']:
+        out.append('The phone has no account log to show.')
+        return '\n'.join(out)
+    out.append('Account log (phone clock; the phone keeps a short log that starts %s):' % trail['since'])
+    for e in trail['events']:
+        line = '  %s  %s %s' % (e['when'][:16], name(e['type']), e['what'])
+        if e['what'] == 'added':
+            line += (' - %s asked %d min before' % (e['asked_by'], e['minutes']) if e['asked_by']
+                     else ' - added by its own app (no other app asked first)')
+        out.append(line)
+    back = [t for t in trail['current'] if any(e['type'] == t and e['what'] == 'removed' for e in trail['events'])]
+    for t in back:
+        out.append('Came back after removal: %s. Signing in to the app named above adds it again.' % name(t))
+    return '\n'.join(out)
 
 def status(snap,p):
     return next((k for k in ('enabled','disabled') if p in snap[k]),'absent')
@@ -249,9 +435,9 @@ def summary():
             undo='restore --key '+x['setting'] if x['action']=='set' and x['result']=='verified' else ''
             name=x['setting']
         result={'verified':'✅ done','refused':'⛔ vendor kept it','unchanged':'⛔ unchanged',
-                'pending':'⚠️ reconcile'}.get(x['result'],x['result'])
+                'pending':'⚠ reconcile'}.get(x['result'],x['result'])
         if x['action']=='restore' and x['result']=='verified':
-            result='↩️ restored'
+            result='↩ restored'
         cells.append([what,name,change,result,undo])
     print('## What just changed' if not opt.all else '## Everything the helper changed')
     if not cells:
@@ -263,8 +449,8 @@ def summary():
             print('| %d | %s |' % (i,' | '.join(t.replace('|','/') for t in c)))
         done=sum(c[3]=='✅ done' for c in cells)
         print('\n%d done, %d kept by vendor or unchanged, %d restored, %d need reconcile.' % (
-            done,sum(c[3].startswith('⛔') for c in cells),sum(c[3]=='↩️ restored' for c in cells),
-            sum(c[3].startswith('⚠️') for c in cells)))
+            done,sum(c[3].startswith('⛔') for c in cells),sum(c[3]=='↩ restored' for c in cells),
+            sum(c[3].startswith('⚠') for c in cells)))
     print('Manual changes made in Settings by the owner are not in this table.\n')
     show_score()
     if not opt.all:
@@ -336,6 +522,33 @@ def operate():
         save()
         print('Recorded as owner-confirmed:',scoring.CONFIRMABLE[opt.item])
         return
+    if action=='accounts':
+        # Read-only: why and when each account arrived. Prints types and app names, never account names.
+        snap=device()
+        if 'baseline' in state:
+            require(snap['binding']==state['baseline']['binding'], 'Device mismatch. Use the original phone.')
+        uids={}
+        for line in shell('pm','list','packages','-U','--user','0').splitlines():
+            m=re.match(r'package:(\S+) uid:(\d+)',line)
+            if m: uids.setdefault(m.group(2),m.group(1))
+        trail=account_trail(shell('dumpsys','account'),uids)
+        print(format_trail(trail))
+        hosts=format_hosts(trail,scoring.MAKER_ACCOUNTS.get(snap['maker'].lower(),()))
+        if hosts: print(hosts)
+        return
+    if action=='crosscheck':
+        # Read-only on the phone. --fetch downloads the public community list first.
+        if opt.fetch:
+            uad_fetch()
+            save()
+        uad=uad_load()
+        require(uad,'No community list yet. Run crosscheck --fetch. '
+                'It downloads one public file and sends nothing about the phone.')
+        snap=device()
+        if 'baseline' in state:
+            require(snap['binding']==state['baseline']['binding'], 'Device mismatch. Use the original phone.')
+        print(format_crosscheck(snap['maker'],listed('-e'),uad,state.get('uad',{}),p,opt.all))
+        return
     if action=='audit':
         latest=snapshot()
         state.setdefault('baseline',latest)
@@ -361,9 +574,13 @@ def operate():
     require(action!='set','Use disable for packages.')
     base=state['baseline']
     live=snapshot()
-    tier=catalogue(live['maker']).get(p,'not catalogued')
-    require(p in allowlist(live['maker']),'Outside the narrow optional list ('+tier+'). Inspect manually.')
     journal=state['journal']
+    uad=uad_load() if opt.basis=='uad' else {}
+    ok,basis=community_ok(live['maker'],p,live['enabled'],uad)
+    # A change the helper already made can always be reconciled or undone.
+    known=action in ('restore','reconcile') and any(x.get('package')==p for x in journal)
+    require(ok or known,'Outside the narrow optional list ('+basis+'). Inspect manually. '
+            'For an app the community list rates Recommended, run crosscheck, then use --basis uad.')
     pending=[x for x in journal if x['result']=='pending']
     old=override(p)
     print(p,status(live,p),'override',old)
@@ -392,13 +609,31 @@ def operate():
         require(all(v!='unavailable' and p not in v.split() for v in live['roles'].values()),
                 'Role unknown or package holds a default role.')
         require(not last or last['action']=='restore','Unexpected re-enable. Review manually.')
+        # Android deletes an account when its sign-in app is switched off. That is not a sign-out:
+        # the maker's servers still list the phone. This holds for every basis, ours or community.
+        hosts=live.get('account_hosts')
+        require(hosts is not None or p not in ACCOUNT_APPS,
+                'Cannot read the account list, and this app signs in accounts. Inspect manually.')
+        hosted=sorted(t for t,host in (hosts or {}).items() if host==p)
+        # Also an account whose type is the app's own name, should the sign-in service be unlisted
+        held=[t for t in sorted(set(hosted)|{p}) if (live.get('accounts') or {}).get(t)]
+        require(not held,'This app signs in an account that is still on the phone ('+
+                ', '.join(ACCOUNT_NAMES.get(t,t) for t in held)+'). Switching it off would delete the '
+                'account from the phone without signing out. The owner signs out in Settings first.')
         new=3
         if action=='plan':
             window,used=usage()
             print('Last foreground use:',used.get(p,'none since '+str(window)))
+            if hosted:
+                print('Signs in:',', '.join(ACCOUNT_NAMES.get(t,t) for t in hosted)+
+                      '. None is on the phone now. While this app is off, no app can add one.')
+            if p in uad and basis.startswith('community'):
+                print('Basis:',basis+'.','Notes:',clean(uad[p]['description'],300))
             print('Eligible only after dependency review and explicit batch approval. No change made.')
             return
     event=dict(date=now(),action=action,package=p,before=old,after=new,result='pending')
+    if action=='disable' and basis.startswith('community'):
+        event['basis']='uad:Recommended'
     journal.append(event)
     state['latest']=live
     save()
@@ -482,7 +717,7 @@ def main():
     global opt,folder,path,state
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=['doctor','audit','plan','disable','set','restore','reconcile',
-                                          'summary','score','confirm','report'])
+                                          'summary','score','confirm','report','accounts','crosscheck'])
     parser.add_argument('--serial')
     parser.add_argument('--state',type=Path)
     parser.add_argument('--package')
@@ -491,6 +726,8 @@ def main():
     parser.add_argument('--all',action='store_true',help='summary of the whole journal')
     parser.add_argument('--value',help='new value for set or plan with --key')
     parser.add_argument('--approved',action='store_true')
+    parser.add_argument('--fetch',action='store_true',help='crosscheck: download the community list first')
+    parser.add_argument('--basis',choices=['uad'],help='disable an app our catalogue lacks, on the community list')
     opt=parser.parse_args()
     if opt.action=='doctor':
         sys.exit(doctor())
