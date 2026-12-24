@@ -25,3 +25,7 @@ private*/
 state/
 reports/
 dist/
+video/out/
+video/motion.py
+video/narrate.py
+*.mp4
