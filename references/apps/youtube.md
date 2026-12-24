@@ -9,4 +9,6 @@ Use for a YouTube or Workspace login that may have added an Android Google accou
 5. Offer retaining the login with selective controls or testing a browser-only session. Check channel switching and access before considering removal. Keep location controls and account history separate. Repeat after sign-in, reboot and app updates. Never remove an account just to test its effects.
 6. If approved, change one reversible switch, record its previous state, check YouTube access and verify the replacement still syncs. Reverting a switch cannot retract earlier uploads.
 
+When the owner wants their regular channels without the account or the Premium bill, use the YouTube shows guide. It covers players that need no account, a feed in Nextcloud and a home library.
+
 [Android account behaviour](https://support.google.com/android/answer/7664951) · [YouTube sign-out effects](https://support.google.com/youtube/answer/3802431?co=GENIE.Platform%3DAndroid&hl=en)

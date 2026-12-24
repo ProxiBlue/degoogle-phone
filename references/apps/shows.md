@@ -72,6 +72,8 @@ flowchart TB
 
 Nothing here signs in to Google, and nothing saved leaves the home.
 
+One working build of this, step by step with screenshots, config files and measured sizes: [Set up your shows at home](../../docs/setup-shows.md). It uses ytdl-sub, Plex and Nextcloud News. Show it to the owner before step 5 and follow it when their parts match.
+
 ## Home library parts
 
 Pick one fetcher and one server. Keep a server the owner already runs.
@@ -93,6 +95,8 @@ Pick one fetcher and one server. Keep a server the owner already runs.
 - Ask for H.264 video with AAC sound at 1080p first. Most TV boxes play that without the server converting it.
 - Run a channel without downloads first, then with a short window. The first real run of a busy channel can take an hour.
 - The server's own login or PIN stays with the owner. The owner adds the library that points at the fetcher's folder.
+- In Plex the library type is TV Programmes (TV Shows in US English), the agent is Plex Personal Media and "Use local assets" stays on. The other agent, Plex Series, tries to match channels against real TV series.
+- A busy channel's first run reads the whole video list before the first download. In one test that took about five minutes for 7,600 videos. Later runs stop at the first episode already saved.
 - Keep a fetcher's web page on the home network. Give the fetcher a memory and processor cap when the computer also runs other services.
 
 ## Where Nextcloud fits
@@ -112,4 +116,5 @@ Nextcloud is the feed and the storage, not the player. Its Files app plays a vid
 - Whether NewPipe, SmartTube or FreeTube import the Takeout subscriptions file directly. Look in each app's settings.
 - Prices for Nebula and Plex.
 - How each fetcher copes when YouTube blocks or slows downloads.
-- How each media server orders and labels by-date episodes on TV and phone apps.
+- How each media server orders and labels by-date episodes on TV and phone apps. Seen in Plex's web page only: one season per year, episodes listed as "Episode 121701" and titled with the date.
+- Which of Plex's library scan settings picks up each day's new episodes soonest. Show posters appeared a few minutes after the first scan, not at once.

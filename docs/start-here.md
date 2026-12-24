@@ -36,6 +36,10 @@ Say which level you want, or let the assistant ask you.
 
 Ask for de-Samsung (or de-OPPO, de-OnePlus) too. The assistant handles the maker's extras as well.
 
+## Miss YouTube?
+
+You can keep your regular channels without the Google account or the Premium bill. [Set up your shows at home](setup-shows.md) walks through one working setup with screenshots. Or ask your assistant: *"I want my YouTube shows without the Google account. What are my options?"*
+
 ## What you will see
 
 - A **read-only check** first. Nothing changes.

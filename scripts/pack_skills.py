@@ -8,7 +8,8 @@ APPS = "youtube shows whatsapp nextcloud immich messages byd wallet".split()
 EXTRA = {
     "nextcloud": ["scripts/check_export.py", "references/services.md"],
     "immich": ["references/services.md"],
-    "shows": ["scripts/shows.py"],
+    "shows": ["scripts/shows.py", "docs/setup-shows.md", "docs/images/shows-plex-1-type.png",
+              "docs/images/shows-plex-2-folder.png", "docs/images/shows-plex-3-agent.png"],
     "whatsapp": ["references/whatsapp.md", "scripts/whatsapp_snapshot.py", "scripts/whatsapp_reader.py"],
 }
 
@@ -32,7 +33,7 @@ def build(output):
     package('degoogle-phone',list(dict.fromkeys(common+sum(EXTRA.values(),[]))),{})
     for app in APPS:
         name = 'degoogle-'+app
-        content = read('references/apps/'+app+'.md').replace('](../','](references/')
+        content = read('references/apps/'+app+'.md').replace('](../../','](').replace('](../','](references/')
         title, desc, _ = content.split('\n\n',2)
         title = title[2:]
         skill = f'---\nname: {name}\ndescription: {json.dumps(desc)}\n---\n\n'+content+'\n'+read('references/apps/scope.md')
