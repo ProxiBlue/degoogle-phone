@@ -8,4 +8,6 @@ Use for customer-supplied Immich, Google Photos migration, media storage plannin
 4. Reconcile missing and duplicate items. Require a separate backup of database and media and a compatible-version restore rehearsal. Verify restored originals and metadata. A database dump alone cannot recover media. Keep source libraries, subscriptions and local originals intact. Do not use free-up-space or trash-emptying actions.
 5. For a move home, inventory deployment configuration, versions, storage mounts, DNS and credentials. Restore an isolated copy before switching clients. Keep the previous endpoint available for rollback. Leave hosting and deletion decisions to the owner.
 
+No Immich server yet: offer the Photos table in [hosted options](../services.md). The owner signs up and pays in private, then start at step 1.
+
 [Requirements](https://docs.immich.app/install/requirements/) · [Backup and restore](https://docs.immich.app/administration/backup-and-restore/)

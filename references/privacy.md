@@ -6,8 +6,8 @@ Check platform version, country and actual settings first. Prefer reversible cha
 |---|---|---|
 | App distribution | Keep OEM stores for updates. [F-Droid](https://f-droid.org/) for open source and [Aurora Store](https://f-droid.org/en/packages/com.aurora.store/) for an optional anonymous Play client | Anonymous access still contacts Google. Check licensing, paid apps, signature compatibility, banking support and update discovery. Don't run indiscriminate updates. |
 | Passwords and email | Owner's password manager, authenticator and email provider | Test sign-in and recovery before disabling any originals. |
-| Contacts and calendar | Nextcloud with DAVx⁵ and Fossify Calendar | Follow migrations.md. Keep Android contact and calendar providers. |
-| Photos and files | Immich, Nextcloud or an existing private service | Verify full original downloads, server backups and access away from home. |
+| Contacts and calendar | Nextcloud with DAVx⁵ and Fossify Calendar. No server: [hosted options](services.md) | Follow migrations.md. Keep Android contact and calendar providers. |
+| Photos and files | Immich, Nextcloud or an existing private service. No server: [hosted options](services.md) | Verify full original downloads, server backups and access away from home. |
 | Browser and search | Change search provider in the existing browser or add a preferred alternative | Browser search, a home widget, Discover and system assistant are separate settings. Respect first-run agreements and profile consent. |
 | Messaging | Keep [Google Messages signed out](https://support.google.com/messages/answer/14357725) for supported RCS, or use Fossify Messages for SMS/MMS | A Gemini chat prompt differs from composing an SMS. Check Smart Replies, actions, previews, stickers and Gemini toggle separately. Preserve spam protection and group access. |
 | Loyalty | [Catima](https://catima.app/privacy-policy) offline barcode storage | Check merchant, region and static vs rotating codes. Test scanner acceptance. Barcode display does not emulate proprietary NFC, tickets or payment cards. Avoid requesting a card number in chat. |

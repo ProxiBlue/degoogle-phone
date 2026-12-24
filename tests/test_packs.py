@@ -26,3 +26,19 @@ class Packages(unittest.TestCase):
                     for ref in re.findall(r'\]\(([^)#]+)',md.read_text()):
                         if not ref.startswith('https://'):
                             self.assertTrue((md.parent/ref).is_file(),ref)
+
+    def test_hosted_options_ship_without_tracking(self):
+        text = (Path(pack_skills.ROOT)/'references/services.md').read_text(encoding='utf-8')
+        for need in ('## Photos', '## Files', '## Contacts and calendar', '## Mail'):
+            self.assertIn(need, text)
+        self.assertIn('Never create an account', text)
+        for link in re.findall(r'\]\((https://[^)]+)', text):
+            self.assertNotRegex(link, r'[?&](utm_|ref=|aff|partner|via=)')
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder)
+            pack_skills.build(output)
+            for name in ('degoogle-phone', 'degoogle-immich', 'degoogle-nextcloud'):
+                with zipfile.ZipFile(output/(name+'.zip')) as z:
+                    names = z.namelist()
+                    self.assertEqual(names.count(name+'/references/services.md'), 1)
+                    self.assertEqual(len(names), len(set(names)))

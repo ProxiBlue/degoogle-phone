@@ -6,7 +6,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[1]
 APPS = "youtube whatsapp nextcloud immich messages byd wallet".split()
 EXTRA = {
-    "nextcloud": ["scripts/check_export.py"],
+    "nextcloud": ["scripts/check_export.py", "references/services.md"],
+    "immich": ["references/services.md"],
     "whatsapp": ["references/whatsapp.md", "scripts/whatsapp_snapshot.py", "scripts/whatsapp_reader.py"],
 }
 
@@ -27,10 +28,10 @@ def build(output):
               'scripts/score.py', 'docs/start-here.md', 'docs/setup-computer.md',
               'docs/setup-phone.md', 'docs/troubleshooting.md']
     common += [f'references/apps/{name}.md' for name in APPS+['scope']]
-    package('degoogle-phone',common+sum(EXTRA.values(),[]),{})
+    package('degoogle-phone',list(dict.fromkeys(common+sum(EXTRA.values(),[]))),{})
     for app in APPS:
         name = 'degoogle-'+app
-        content = read('references/apps/'+app+'.md').replace('](../whatsapp.md)','](references/whatsapp.md)')
+        content = read('references/apps/'+app+'.md').replace('](../','](references/')
         title, desc, _ = content.split('\n\n',2)
         title = title[2:]
         skill = f'---\nname: {name}\ndescription: {json.dumps(desc)}\n---\n\n'+content+'\n'+read('references/apps/scope.md')

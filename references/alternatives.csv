@@ -5,9 +5,20 @@ com.looker.droidify,app store
 at.bitfire.davdroid,contacts and calendar sync
 org.fossify.calendar,contacts and calendar sync
 org.fossify.contacts,contacts and calendar sync
+me.proton.android.calendar,contacts and calendar sync
+de.tutao.calendar,contacts and calendar sync
+com.etesync.syncadapter,contacts and calendar sync
 com.nextcloud.client,files
+me.proton.android.drive,files
+io.filen.app,files
+com.pcloud.pcloud,files
+com.internxt.cloud,files
+com.tresorit.mobile,files
 app.alextran.immich,photos
 org.fossify.gallery,photos
+io.ente.photos,photos
+io.ente.photos.fdroid,photos
+org.stingle.photos,photos
 org.thoughtcrime.securesms,messaging
 org.fossify.messages,messaging
 net.osmand,maps
@@ -24,6 +35,8 @@ ch.protonmail.android,mail
 com.zoho.mail,mail
 eu.faircode.email,mail
 com.fsck.k9,mail
+de.tutao.tutanota,mail
+com.fastmail.app,mail
 com.onepassword.android,passwords
 com.x8bit.bitwarden,passwords
 com.kunzisoft.keepass.libre,passwords

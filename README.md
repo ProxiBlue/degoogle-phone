@@ -18,6 +18,8 @@ The project grew out of a Galaxy S26 Ultra migration in Australia. At the initia
 
 [youtube](references/apps/youtube.md) · [whatsapp](references/apps/whatsapp.md) · [nextcloud](references/apps/nextcloud.md) · [immich](references/apps/immich.md) · [messages](references/apps/messages.md) · [byd](references/apps/byd.md) · [wallet](references/apps/wallet.md)
 
+No server of your own for photos, files, contacts, calendars or mail? See the [hosted options](references/services.md). You sign up and pay yourself; the skill never does.
+
 Download one ZIP from the [release assets](https://github.com/ProxiBlue/degoogle-phone/releases/latest) and extract it into your Codex skills directory. Choose the main package for the full workflow or one app package for a narrower review. The individual packages work independently.
 
 For developers, build standalone ZIPs with `python3 scripts/pack_skills.py`. The archives appear in `dist/`. Start a new session and invoke e.g. `$degoogle-youtube`. The main skill includes all guides. [Run the local MCP rehearsal](demo/README.md).
